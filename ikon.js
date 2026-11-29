@@ -33,7 +33,7 @@ window.IKON = (() => {
     return P[nama] ? `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${P[nama]}</svg>` : "";
   };
   // Bunga potongan lukisan Prang (gambar transparan) untuk hiasan sudut
-  const sprig = (nama, kelas = "") => `<span class="sprig ${kelas}" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" src="assets/bunga/${document.documentElement.getAttribute("data-bunga") || "cat-air"}/${nama}.webp" alt="" loading="lazy" decoding="async"></span></span>`;
+  const sprig = (nama, kelas = "") => `<span class="sprig ${kelas}" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" src="assets/bunga/${document.documentElement.getAttribute("data-bunga") || "pilihan"}/${nama}.webp" alt="" loading="lazy" decoding="async"></span></span>`;
   // Logo resmi dari Wikimedia Commons (Public domain): Bank_Mandiri_logo_2016.svg, BANK_BRI_logo.svg
   const BANK = {
     mandiri: '<img class="logo-bank" src="assets/img/logo-mandiri.svg" alt="Bank Mandiri" width="137" height="40">',

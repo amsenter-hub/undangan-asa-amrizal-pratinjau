@@ -24,15 +24,14 @@
       const bar = document.createElement("nav"); bar.className = "pemilih"; bar.setAttribute("aria-label", "Pilih versi desain");
       const aktifPembuka = (q.get("pembuka") || "rustic");
       const linkP = (v, teks) => { const u = new URLSearchParams(q); u.set("pembuka", v); return `<a href="?${u.toString()}"${aktifPembuka === v ? ' class="aktif"' : ""}>${teks}</a>`; };
-      bar.innerHTML = `<span class="baris">${linkP("cover", "Cover") + linkP("rustic", "Amplop polos") + linkP("rustic-bunga", "Amplop bunga")}</span>` +
-        `<span class="baris">${link("bunga", "cat-air", "Cat air") + link("bunga", "mawar", "Mawar") + link("bunga", "ladang", "Ladang") + link("bunga", "campuran", "Campuran") + link("bunga", "nasturtium", "Nasturtium")}</span>`;
+      bar.innerHTML = `<span class="baris">${linkP("cover", "Cover") + linkP("rustic", "Amplop polos")}</span>`;
       document.body.appendChild(bar);
     }
   }
 
   // Gambar bunga statis mengikuti set bunga terpilih
   {
-    const set = document.documentElement.getAttribute("data-bunga") || "cat-air";
+    const set = document.documentElement.getAttribute("data-bunga") || "pilihan";
     document.querySelectorAll("img[data-slot]").forEach((i) => { i.decoding = "async"; i.src = "assets/bunga/" + set + "/" + i.dataset.slot + ".webp"; });
   }
 
@@ -105,7 +104,7 @@
       <span class="ikon ikon-kecil">${ikon(a.ikon || (i ? "resepsi" : "akad"))}</span>
       <h3>${esc(a.nama)}</h3>
       <p class="hari">${esc(fmtTanggal(a.mulai, a.zona, { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</p>
-      ${window.IKON ? IKON.sprig(i ? "kiri" : "atas", "rk-kartu") : ""}
+      ${window.IKON ? IKON.sprig(i ? "merah" : "kuning", "rk-kartu") : ""}
       <p class="jam">${a.jamPasti === false ? "Jam akan dikonfirmasi" : esc(fmtTanggal(a.mulai, a.zona, { hour: "2-digit", minute: "2-digit" })) + (a.selesai ? " – " + esc(fmtTanggal(a.selesai, a.zona, { hour: "2-digit", minute: "2-digit" })) : " – selesai") + " " + esc(a.zona || "WIB")}</p>
       <p class="tempat"><span class="ikon-inline">${ikon("lokasi")}</span>${esc(a.tempat)}</p>
       <p class="alamat">${esc(a.alamat)}</p>

@@ -24,13 +24,13 @@
     var p = q.get("pembuka") || "rustic";
     h.setAttribute("data-pembuka", p === "rustic" || p === "rustic-bunga" ? "rustic" : p === "penuh" ? "penuh" : "cover");
     h.setAttribute("data-latar-amplop", p === "rustic-bunga" ? "bunga" : "polos");
-    var b = q.get("bunga"); h.setAttribute("data-bunga", ["cat-air", "mawar", "ladang", "campuran", "nasturtium"].indexOf(b) >= 0 ? b : "cat-air");
+    h.setAttribute("data-bunga", "pilihan");
   })();
 </script>
 <script>
   // Cek versi: bila browser masih menyimpan halaman lama di cache, muat ulang sekali ke versi terbaru.
   // Saat memperbarui undangan: naikkan angka ini, isi versi.txt, dan ?v= pada CSS/JS dengan angka yang sama.
-  window.VERSI = "16";
+  window.VERSI = "17";
   fetch("versi.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
     v = (v || "").trim();
     if (!v || v === window.VERSI) return;
@@ -48,8 +48,8 @@
 <link rel="stylesheet" href="vendor/css/swiper-bundle.min.css">
 <link rel="stylesheet" href="vendor/css/glightbox.min.css">
 <link rel="stylesheet" href="vendor/css/sakura.min.css">
-<link rel="stylesheet" href="style.css?v=16">
-<link rel="stylesheet" href="tema-rustic.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="tema-rustic.css?v=17">
 </head>
 <body class="terkunci">
 <div id="progres" aria-hidden="true"></div>
@@ -66,9 +66,6 @@
 
 <!-- AMPLOP PEMBUKA (opsional, ?pembuka=rustic | penuh): ketukan pertama membuka amplop & memutar lagu -->
 <div id="amplopPembuka" role="button" tabindex="0" aria-label="Buka amplop undangan">
-  <div class="ap-taburan" aria-hidden="true">
-    <img class="tb1" data-slot="atas" alt=""><img class="tb2" data-slot="merah" alt=""><img class="tb3" data-slot="bawah" alt=""><img class="tb4" data-slot="kuning" alt=""><img class="tb5" data-slot="kiri" alt="">
-  </div>
   <div class="ap-isi">
     <div class="ap-amplop">
       <div class="ap-belakang"></div>
@@ -76,8 +73,7 @@
       <div class="ap-depan"></div>
       <div class="ap-tutup"></div>
       <span class="ap-tali ap-tali-v"></span><span class="ap-tali ap-tali-h"></span>
-      <img class="ap-bunga" data-slot="merah" alt="" decoding="async">
-      <img class="ap-bunga2" data-slot="bawah" alt="" decoding="async">
+      <img class="ap-bunga" data-slot="amplop" alt="" decoding="async">
       <span class="ap-segel" aria-hidden="true">AA</span>
       <p class="ap-tamu">Kepada Yth.<br><b id="apNama">Tamu Undangan</b></p>
     </div>
@@ -140,7 +136,7 @@
 
     <!-- AYAT -->
     <section class="bagian ayat">
-      <span class="sprig lili-ayat" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" data-slot="krem" alt="" loading="lazy" decoding="async"></span></span>
+      <span class="sprig lili-ayat" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" data-slot="merah" alt="" loading="lazy" decoding="async"></span></span>
       <span class="ikon" data-ikon="quran" data-anim></span>
       <p class="salam" data-anim>Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <p class="arab" lang="ar" dir="rtl" data-anim>وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً</p>
@@ -235,7 +231,7 @@
     <!-- PENUTUP -->
     <section class="bagian penutup">
       <div class="foto-penutup" style="background-image:url('assets/img/penutup.jpg')"></div>
-      <span class="sprig rk-tutup-ki" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" data-slot="atas" alt="" loading="lazy" decoding="async"></span></span>
+      <span class="sprig rk-tutup-ki" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" data-slot="kuning" alt="" loading="lazy" decoding="async"></span></span>
       <span class="sprig rk-tutup-ka" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" data-slot="merah" alt="" loading="lazy" decoding="async"></span></span>
       <div id="hujanPenutup" class="hujan" aria-hidden="true"></div>
       <div class="penutup-isi">
@@ -258,8 +254,8 @@
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg>
 </button>
 
-<script src="data.js?v=16"></script>
-<script src="ikon.js?v=16"></script>
+<script src="data.js?v=17"></script>
+<script src="ikon.js?v=17"></script>
 <script src="vendor/js/gsap.min.js"></script>
 <script src="vendor/js/ScrollTrigger.min.js"></script>
 <script src="vendor/js/SplitText.min.js"></script>
@@ -268,7 +264,7 @@
 <script src="vendor/js/sakura.min.js"></script>
 <script src="vendor/js/swiper-bundle.min.js"></script>
 <script src="vendor/js/glightbox.min.js"></script>
-<script src="script.js?v=16"></script>
-<script src="anim.js?v=16"></script>
+<script src="script.js?v=17"></script>
+<script src="anim.js?v=17"></script>
 </body>
 </html>

@@ -67,10 +67,8 @@
   const pisahKata = (el) => SplitText.create(el, { type: "words", wordsClass: "kata" }).words;
 
   // Bunga gambar mekar dari pangkalnya (skala), sisanya goyang lewat CSS
-  const mekarBunga = (wadah) => {
-    const g = wadah && wadah.querySelector(".sprig-gerak");
-    return g ? gsap.from(g, { scale: 0, y: 30, opacity: 0, transformOrigin: "50% 100%", duration: 1.2, ease: "back.out(1.5)" }) : gsap.timeline();
-  };
+  // Bunga di isi undangan dibiarkan diam (hanya amplop yang beranimasi)
+  const mekarBunga = () => gsap.timeline();
 
   // 2. COVER: monogram, nama, tombol
   const animasiCover = () => {
@@ -120,16 +118,7 @@
     gsap.to(".foto-sambutan", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".sambutan", start: "top top", end: "bottom top", scrub: true } });
   });
 
-  // Bunga gambar: condong pelan mengikuti scroll + melengkung sesaat saat scroll cepat.
-  // Goyang terus-menerus dikerjakan CSS (.sprig-img) dan dijeda saat di luar layar.
   const anginBunga = [];
-  $$("main .sprig").forEach((sp, i) => tugas.push(() => {
-    const g = sp.querySelector(".sprig-gerak"), arah = i % 2 ? -1 : 1;
-    gsap.fromTo(g, { rotation: -6 * arah }, { rotation: 6 * arah, ease: "none", transformOrigin: "50% 100%",
-      scrollTrigger: { trigger: sp, start: "top bottom", end: "bottom top", scrub: 1,
-        onToggle: (st) => sp.classList.toggle("terlihat", st.isActive) } });
-    anginBunga.push(gsap.quickTo(g, "skewX", { duration: .9, ease: "power3.out" }));
-  }));
 
   // Nama besar di penutup
   $$(".pisah-scroll").filter((el) => !el.closest(".sambutan")).forEach((el) => tugas.push(() => {

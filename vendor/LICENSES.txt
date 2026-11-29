@@ -219,17 +219,10 @@ Logo bank (assets/img/logo-*.svg) dari Wikimedia Commons, lisensi Public domain:
 - BANK_BRI_logo.svg           https://commons.wikimedia.org/wiki/File:BANK_BRI_logo.svg
 
 Ikon (assets/ikon/*.png): "Doodle Icons" oleh Khushmeen Sidhu, lisensi CC0 1.0 (diambil dari paket CTAN doodle-icons).
-Bunga hiasan (assets/bunga/*.webp) dan latar lukisan (assets/img/latar-bunga-*.jpg): potongan/olahan "Nasturtiums", Louis Prang & Co., domain publik (Artvee).
+Latar lukisan (assets/img/latar-bunga-*.jpg): potongan/olahan "Nasturtiums", Louis Prang & Co., domain publik (Artvee).
 Tekstur kertas & grain (assets/img/butir-*.png, bintik.png): dibuat sendiri.
 
-Ilustrasi bunga botani (assets/bunga/mawar, ladang, campuran) — semuanya domain publik (Wikimedia Commons), dipotong dari latar kertasnya:
-- Pierre-Joseph Redouté, "Les Roses" (1817–1824): lempeng mawar regalis, pontiana, dan violacea.
-- Otto Wilhelm Thomé, "Flora von Deutschland, Österreich und der Schweiz" (1885): Triticum aestivum (gandum), Gypsophila, Matricaria chamomilla (kamomil).
-- Franz Eugen Köhler, "Köhler's Medizinal-Pflanzen" (1887): Papaver rhoeas (poppy).
-
-Ilustrasi bunga cat air (assets/bunga/cat-air) — Pixabay Content License (bebas dipakai, termasuk komersial, tanpa atribusi), dipotong dan diperkecil:
-- https://pixabay.com/illustrations/floral-6805334/ (mawar burgundy: merah, bawah)
-- https://pixabay.com/illustrations/roses-7732099/ (mawar pink: kuning)
-- https://pixabay.com/illustrations/flowers-5958300/ (buket cat air lepas: atas)
-- https://pixabay.com/illustrations/flowers-6910794/ (peony merah: kiri)
-- https://pixabay.com/illustrations/roses-7778503/ (untaian mawar pink: krem)
+Ilustrasi bunga (assets/bunga/pilihan) — Pixabay Content License (bebas dipakai, termasuk komersial, tanpa atribusi), dipotong dan diperkecil:
+- https://pixabay.com/illustrations/flowers-8953905/ (opsi 7: amplop.webp)
+- https://pixabay.com/illustrations/flower-8322562/ (opsi 10: merah.webp)
+- https://pixabay.com/illustrations/camellia-5738279/ (opsi 15: kuning.webp)
