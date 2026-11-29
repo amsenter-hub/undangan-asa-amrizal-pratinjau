@@ -221,3 +221,8 @@ Logo bank (assets/img/logo-*.svg) dari Wikimedia Commons, lisensi Public domain:
 Ikon (assets/ikon/*.png): "Doodle Icons" oleh Khushmeen Sidhu, lisensi CC0 1.0 (diambil dari paket CTAN doodle-icons).
 Bunga hiasan (assets/bunga/*.webp) dan latar lukisan (assets/img/latar-bunga-*.jpg): potongan/olahan "Nasturtiums", Louis Prang & Co., domain publik (Artvee).
 Tekstur kertas & grain (assets/img/butir-*.png, bintik.png): dibuat sendiri.
+
+Ilustrasi bunga botani (assets/bunga/mawar, ladang, campuran) — semuanya domain publik (Wikimedia Commons), dipotong dari latar kertasnya:
+- Pierre-Joseph Redouté, "Les Roses" (1817–1824): lempeng mawar regalis, pontiana, dan violacea.
+- Otto Wilhelm Thomé, "Flora von Deutschland, Österreich und der Schweiz" (1885): Triticum aestivum (gandum), Gypsophila, Matricaria chamomilla (kamomil).
+- Franz Eugen Köhler, "Köhler's Medizinal-Pflanzen" (1887): Papaver rhoeas (poppy).

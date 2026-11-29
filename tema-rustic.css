@@ -291,3 +291,21 @@ html[data-pembuka="penuh"] .ap-tali-h{display:block;inset:0;width:auto;height:au
 html[data-pembuka="penuh"] .ap-kartu{z-index:1}
 html[data-pembuka="penuh"] #amplopPembuka.buka .ap-kartu{z-index:6;transform:translateY(-6%)}
 html[data-pembuka="penuh"] #amplopPembuka.buka .ap-tali-h{opacity:0}
+
+/* ---------- Pemilih dua baris ---------- */
+.pemilih{flex-direction:column;align-items:center;border-radius:18px;gap:4px}
+.pemilih .baris{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.pemilih a{padding:6px 10px;font-size:11.5px}
+
+/* ---------- Amplop rustic versi latar bunga: taburan bunga di sekeliling ---------- */
+.ap-taburan{display:none}
+html[data-latar-amplop="bunga"] .ap-taburan{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ap-taburan img{position:absolute;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));transition:transform 1.2s ease,opacity 1s ease}
+.ap-taburan .tb1{width:min(52vw,250px);left:-36px;top:4%;transform:rotate(-28deg)}
+.ap-taburan .tb2{width:min(42vw,200px);right:-30px;top:10%;transform:rotate(24deg)}
+.ap-taburan .tb3{width:min(60vw,290px);left:-50px;bottom:-4%;transform:rotate(18deg)}
+.ap-taburan .tb4{width:min(44vw,210px);right:-34px;bottom:4%;transform:rotate(-20deg) scaleX(-1)}
+.ap-taburan .tb5{width:min(30vw,140px);left:42%;top:-4%;transform:rotate(172deg)}
+#amplopPembuka.buka .ap-taburan img{opacity:.0}
+#amplopPembuka.buka .ap-taburan .tb1{transform:rotate(-28deg) translate(-40px,-30px)}
+#amplopPembuka.buka .ap-taburan .tb3{transform:rotate(18deg) translate(-40px,40px)}
