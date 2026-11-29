@@ -17,7 +17,7 @@
   --merah:#9E1B1F; --merah2:#7E1418; --merah-terang:#E5685C;
   --hutan-tekstur:var(--butir),var(--bintik),radial-gradient(ellipse at 25% 15%,var(--hutan3) 0,transparent 60%),var(--hutan);
   --burgundy-tekstur:var(--butir),var(--bintik),radial-gradient(ellipse at 70% 10%,#6E2330 0,transparent 60%),var(--burgundy);
-  --kertas-tekstur:var(--butir-gelap),var(--noda),var(--gading-kertas);
+  --kertas-tekstur:url(assets/img/butir-tipis.png),url(assets/img/bintik-tipis.png),var(--gading-kertas);
   --kartu-tekstur:url(assets/img/butir-tipis.png),url(assets/img/bintik-tipis.png),var(--krem);
 }
 
@@ -29,7 +29,7 @@ html[data-tema="gelap"]{
   --pita:var(--burgundy-tekstur); --panel-lapis:rgba(31,39,23,.9);
 }
 html[data-tema="terang"]{
-  --latar:var(--kertas-tekstur); --latar-polos:var(--gading-kertas); --latar-selang:var(--butir-gelap),var(--noda),#EADFC8;
+  --latar:var(--kertas-tekstur); --latar-polos:var(--gading-kertas); --latar-selang:url(assets/img/butir-tipis.png),url(assets/img/bintik-tipis.png),#EADFC8;
   --teks:var(--tinta); --teks-redup:var(--redup-hangat); --judul:var(--hutan); --aksen:var(--burgundy); --garis-tema:rgba(90,26,36,.2);
   --lukisan:url(assets/img/latar-bunga-terang.jpg); --lapis-lukisan:rgba(244,236,220,.18);
   --pita:var(--hutan-tekstur); --panel-lapis:rgba(31,39,23,.88);
@@ -335,3 +335,8 @@ html[data-bunga="pilihan"] .penutup .rk-tutup-ki{width:clamp(140px,38vw,220px);l
 html[data-bunga="pilihan"] .penutup .rk-tutup-ka{width:clamp(140px,38vw,220px);right:-20px;top:4px;transform:rotate(6deg)}
 /* Amplop: satu buket (opsi 7) di kanan bawah */
 html[data-pembuka="rustic"] .ap-bunga{width:30%;top:auto;right:-6%;bottom:-7%;transform:rotate(-6deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+
+/* ---------- Tema terang (versi ngunduh mantu): latar gading ---------- */
+html[data-tema="terang"][data-pembuka="rustic"] #amplopPembuka{background:var(--kertas-tekstur)}
+html[data-tema="terang"] .ap-ajak{color:var(--hutan)}
+html[data-acara="ngunduh"] .kartu .rk-kartu{width:88px;top:-40px;right:-26px}

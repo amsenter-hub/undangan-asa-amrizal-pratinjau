@@ -19,7 +19,10 @@
   // Tema rustic: versi warna (gelap/terang) dan grain. Bisa diganti lewat ?tema=terang / ?grain=0
   (function () {
     var q = new URLSearchParams(location.search), h = document.documentElement;
-    h.setAttribute("data-tema", q.get("tema") === "terang" ? "terang" : q.get("tema") === "gelap" ? "gelap" : "gelap");
+    // Versi acara: utama (akad & resepsi di Kediri) atau ngunduh (ngunduh mantu di Bojonegoro, latar gading)
+    var acara = q.get("acara") === "ngunduh" ? "ngunduh" : "utama";
+    h.setAttribute("data-acara", acara);
+    h.setAttribute("data-tema", q.get("tema") === "terang" ? "terang" : q.get("tema") === "gelap" ? "gelap" : acara === "ngunduh" ? "terang" : "gelap");
     h.setAttribute("data-grain", q.get("grain") === "0" ? "0" : "1");
     var p = q.get("pembuka") || "rustic";
     h.setAttribute("data-pembuka", p === "rustic" || p === "rustic-bunga" ? "rustic" : p === "penuh" ? "penuh" : "cover");
@@ -30,7 +33,7 @@
 <script>
   // Cek versi: bila browser masih menyimpan halaman lama di cache, muat ulang sekali ke versi terbaru.
   // Saat memperbarui undangan: naikkan angka ini, isi versi.txt, dan ?v= pada CSS/JS dengan angka yang sama.
-  window.VERSI = "22";
+  window.VERSI = "23";
   fetch("versi.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
     v = (v || "").trim();
     if (!v || v === window.VERSI) return;
@@ -48,8 +51,8 @@
 <link rel="stylesheet" href="vendor/css/swiper-bundle.min.css">
 <link rel="stylesheet" href="vendor/css/glightbox.min.css">
 <link rel="stylesheet" href="vendor/css/sakura.min.css">
-<link rel="stylesheet" href="style.css?v=22">
-<link rel="stylesheet" href="tema-rustic.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="tema-rustic.css?v=23">
 </head>
 <body class="terkunci">
 <div id="progres" aria-hidden="true"></div>
@@ -242,7 +245,7 @@
         <p class="hashtag" id="hashtag" data-anim></p>
       </div>
     </section>
-    <footer>Asa &amp; Amrizal · 3 Januari 2027<br><span id="kreditLagu"></span></footer>
+    <footer><span id="kakiTanggal">Asa &amp; Amrizal · 3 Januari 2027</span><br><span id="kreditLagu"></span></footer>
   </main>
 </div>
 
@@ -250,8 +253,8 @@
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg>
 </button>
 
-<script src="data.js?v=22"></script>
-<script src="ikon.js?v=22"></script>
+<script src="data.js?v=23"></script>
+<script src="ikon.js?v=23"></script>
 <script src="vendor/js/gsap.min.js"></script>
 <script src="vendor/js/ScrollTrigger.min.js"></script>
 <script src="vendor/js/SplitText.min.js"></script>
@@ -260,7 +263,7 @@
 <script src="vendor/js/sakura.min.js"></script>
 <script src="vendor/js/swiper-bundle.min.js"></script>
 <script src="vendor/js/glightbox.min.js"></script>
-<script src="script.js?v=22"></script>
-<script src="anim.js?v=22"></script>
+<script src="script.js?v=23"></script>
+<script src="anim.js?v=23"></script>
 </body>
 </html>

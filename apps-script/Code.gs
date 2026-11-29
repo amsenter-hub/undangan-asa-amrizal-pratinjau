@@ -5,7 +5,7 @@
  * Salin URL yang berakhiran /exec ke data.js (RSVP_ENDPOINT).
  */
 const NAMA_SHEET = 'RSVP';
-const KOLOM = ['Waktu', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan'];
+const KOLOM = ['Waktu', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan', 'Acara'];
 // ID Google Sheet tujuan (bagian di antara /d/ dan /edit pada URL sheet).
 // Kosongkan bila skrip dibuat dari menu Ekstensi > Apps Script di dalam sheet itu sendiri.
 const ID_SHEET = '13d6ZoyiSvlISEHmECqP1HcsqtbnMYx2YnsE3CWdN0K0';
@@ -18,6 +18,7 @@ function sheet_() {
     sh.appendRow(KOLOM);
     sh.setFrozenRows(1);
   }
+  if (sh.getRange(1, 6).getValue() === '') sh.getRange(1, 6).setValue('Acara'); // kolom Acara untuk sheet lama
   return sh;
 }
 
@@ -41,7 +42,8 @@ function doPost(e) {
     if (!nama) return json_({ ok: false, pesan: 'Nama wajib diisi' });
     const hadir = d.hadir === 'Tidak hadir' ? 'Tidak hadir' : 'Hadir';
     const jumlah = Math.max(0, Math.min(10, parseInt(d.jumlah, 10) || 0));
-    sheet_().appendRow([new Date(), nama, hadir, jumlah, bersih_(d.ucapan, 500)]);
+    const acara = bersih_(d.acara || 'Pernikahan', 30); // 'Pernikahan' atau 'Ngunduh mantu'
+    sheet_().appendRow([new Date(), nama, hadir, jumlah, bersih_(d.ucapan, 500), acara]);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, pesan: 'Data tidak valid' });

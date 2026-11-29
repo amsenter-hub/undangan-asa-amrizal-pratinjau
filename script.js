@@ -53,7 +53,11 @@
     $("#lokasiCover").textContent = (tempat ? tempat + " · " : "") + panjang;
     $("#tglPanel").textContent = hari + ", " + panjang;
     $("#tglSambutan").textContent = hari + ", " + panjang;
+    const kaki = $("#kakiTanggal"); if (kaki) kaki.textContent = (D.wanita?.panggilan || "") + " & " + (D.pria?.panggilan || "") + " · " + panjang;
   }
+  if (D.judul) document.title = D.judul;
+  if (D.pengantar) { const p = $(".pengantar"); if (p) p.textContent = D.pengantar; }
+  if (D.labelTempat) { const l = $("#labelTanggal"); if (l) l.textContent = D.labelTempat; }
 
   // Hitung mundur
   const target = new Date(D.tanggalUtama || Date.now()).getTime();
@@ -92,9 +96,9 @@
     const q = new URLSearchParams({
       action: "TEMPLATE",
       text: `${a.nama} ${D.wanita?.panggilan || ""} & ${D.pria?.panggilan || ""}`,
-      dates: `${f(a.mulai)}/${f(a.selesai || a.mulai)}`,
+      dates: a.jamPasti === false ? (() => { const t = a.mulai.slice(0, 10).replace(/-/g, ""); const b = new Date(a.mulai.slice(0, 10) + "T00:00:00Z"); b.setUTCDate(b.getUTCDate() + 1); return t + "/" + b.toISOString().slice(0, 10).replace(/-/g, ""); })() : `${f(a.mulai)}/${f(a.selesai || a.mulai)}`,
       location: `${a.tempat}, ${a.alamat}`,
-      details: "Undangan pernikahan " + (D.wanita?.lengkap || "") + " & " + (D.pria?.lengkap || "")
+      details: "Undangan " + (D.jenisAcara ? D.jenisAcara.toLowerCase() : "pernikahan") + " " + (D.wanita?.lengkap || "") + " & " + (D.pria?.lengkap || "")
     });
     return "https://calendar.google.com/calendar/render?" + q.toString();
   };
@@ -322,7 +326,7 @@
   formR.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
-    const data = { nama: f.nama.value.trim(), hadir: f.hadir.value, jumlah: f.hadir.value === "Hadir" ? f.jumlah.value : "0", ucapan: f.ucapan.value.trim() };
+    const data = { acara: D.jenisAcara || "Pernikahan", nama: f.nama.value.trim(), hadir: f.hadir.value, jumlah: f.hadir.value === "Hadir" ? f.jumlah.value : "0", ucapan: f.ucapan.value.trim() };
     pesan.classList.remove("galat");
     if (!data.nama) { pesan.textContent = "Mohon isi nama Anda."; pesan.classList.add("galat"); f.nama.focus(); return; }
     const tombol = $("#kirimRsvp"); tombol.disabled = true; pesan.textContent = "Mengirim…";

@@ -91,3 +91,28 @@ window.UNDANGAN = {
   maksTamu: 2,
   batasRSVP: "2026-12-31T23:59:59+07:00"
 };
+
+/* ------------------------------------------------------------------
+  VERSI NGUNDUH MANTU (link: .../ngunduh/ atau ?acara=ngunduh)
+  Hanya bagian di bawah ini yang berbeda dari undangan utama.
+------------------------------------------------------------------- */
+window.UNDANGAN_NGUNDUH = {
+  judul: "Ngunduh Mantu Asa & Amrizal",
+  pengantar: "Kami bermaksud menyelenggarakan acara ngunduh mantu putra-putri kami:",
+  tempatSingkat: "Sumberrejo, Bojonegoro",
+  labelTempat: "Sumuragung, Sumberrejo, Bojonegoro",
+  jenisAcara: "Ngunduh mantu",
+  tanggalUtama: "2027-01-05T00:00:00+07:00",
+  acara: [
+    {
+      nama: "Ngunduh Mantu",
+      mulai: "2027-01-05T00:00:00+07:00",
+      jamPasti: false, // ganti true dan isi jam mulai/selesai bila sudah pasti
+      zona: "WIB",
+      tempat: "Jl. Pahlawan No. 193",
+      alamat: "RT 04/RW 02, Sumuragung, Kec. Sumberrejo, Kabupaten Bojonegoro, Jawa Timur",
+      maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Jl. Pahlawan No. 193, Sumuragung, Sumberrejo, Bojonegoro")
+    }
+  ]
+};
+if (document.documentElement.getAttribute("data-acara") === "ngunduh") Object.assign(window.UNDANGAN, window.UNDANGAN_NGUNDUH);
