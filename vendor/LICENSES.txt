@@ -223,7 +223,6 @@ Latar lukisan (assets/img/latar-bunga-*.jpg): potongan/olahan "Nasturtiums", Lou
 Tekstur kertas & grain (assets/img/butir-*.png, bintik.png): dibuat sendiri.
 
 Ilustrasi bunga (assets/bunga/pilihan) — Pixabay Content License (bebas dipakai, termasuk komersial, tanpa atribusi), dipotong dan diperkecil:
-- https://pixabay.com/illustrations/flowers-8953905/ (opsi 7: amplop.webp)
+- https://pixabay.com/illustrations/flowers-8953905/ (opsi 7: amplop.webp, dipakai di profil Asa)
 - https://pixabay.com/illustrations/flower-8322562/ (opsi 10: merah.webp)
 - https://pixabay.com/illustrations/camellia-5738279/ (opsi 15: kuning.webp)
-- https://pixabay.com/illustrations/flowers-5084771/ (opsi 14: tutup-kanan.webp)

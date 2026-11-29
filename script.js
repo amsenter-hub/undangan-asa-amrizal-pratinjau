@@ -77,7 +77,7 @@
   const ikonIG = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>';
   const profil = (p) => p ? `
     <div class="bingkai-wrap"><div class="bingkai"><img src="${esc(p.foto)}" alt="Foto ${esc(p.lengkap)}" loading="lazy"></div>
-      ${window.IKON ? IKON.sprig(p === D.wanita ? "merah" : "kuning", "rk-profil") : ""}</div>
+      ${window.IKON ? IKON.sprig(p === D.wanita ? "amplop" : "kuning", "rk-profil") : ""}</div>
     <h3>${esc(p.panggilan)}</h3>
     <p class="lengkap">${esc(p.lengkap)}</p>
     <span class="pemisah" aria-hidden="true"></span>
