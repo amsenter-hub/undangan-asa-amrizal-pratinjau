@@ -25,14 +25,14 @@
       const aktifPembuka = (q.get("pembuka") || "rustic");
       const linkP = (v, teks) => { const u = new URLSearchParams(q); u.set("pembuka", v); return `<a href="?${u.toString()}"${aktifPembuka === v ? ' class="aktif"' : ""}>${teks}</a>`; };
       bar.innerHTML = `<span class="baris">${linkP("cover", "Cover") + linkP("rustic", "Amplop polos") + linkP("rustic-bunga", "Amplop bunga")}</span>` +
-        `<span class="baris">${link("bunga", "mawar", "Mawar") + link("bunga", "ladang", "Ladang") + link("bunga", "campuran", "Campuran") + link("bunga", "nasturtium", "Nasturtium")}</span>`;
+        `<span class="baris">${link("bunga", "cat-air", "Cat air") + link("bunga", "mawar", "Mawar") + link("bunga", "ladang", "Ladang") + link("bunga", "campuran", "Campuran") + link("bunga", "nasturtium", "Nasturtium")}</span>`;
       document.body.appendChild(bar);
     }
   }
 
   // Gambar bunga statis mengikuti set bunga terpilih
   {
-    const set = document.documentElement.getAttribute("data-bunga") || "campuran";
+    const set = document.documentElement.getAttribute("data-bunga") || "cat-air";
     document.querySelectorAll("img[data-slot]").forEach((i) => { i.decoding = "async"; i.src = "assets/bunga/" + set + "/" + i.dataset.slot + ".webp"; });
   }
 

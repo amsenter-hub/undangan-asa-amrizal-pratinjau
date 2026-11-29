@@ -18,7 +18,7 @@
   --hutan-tekstur:var(--butir),var(--bintik),radial-gradient(ellipse at 25% 15%,var(--hutan3) 0,transparent 60%),var(--hutan);
   --burgundy-tekstur:var(--butir),var(--bintik),radial-gradient(ellipse at 70% 10%,#6E2330 0,transparent 60%),var(--burgundy);
   --kertas-tekstur:var(--butir-gelap),var(--noda),var(--gading-kertas);
-  --kartu-tekstur:var(--butir-gelap),var(--noda),var(--krem);
+  --kartu-tekstur:radial-gradient(ellipse at 30% 0,#F8F1E4 0,transparent 70%),var(--krem);
 }
 
 /* ---------- Variabel per versi ---------- */
@@ -309,3 +309,14 @@ html[data-latar-amplop="bunga"] .ap-taburan{display:block;position:absolute;inse
 #amplopPembuka.buka .ap-taburan img{opacity:.0}
 #amplopPembuka.buka .ap-taburan .tb1{transform:rotate(-28deg) translate(-40px,-30px)}
 #amplopPembuka.buka .ap-taburan .tb3{transform:rotate(18deg) translate(-40px,40px)}
+
+/* ---------- Set bunga cat air (buket mendatar) ---------- */
+html[data-bunga="cat-air"] .sprig-img{filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+html[data-bunga="cat-air"] .profil .rk-profil{width:74%;right:-12%;bottom:-4%}
+html[data-bunga="cat-air"] #profilPria .rk-profil{left:-12%;right:auto}
+html[data-bunga="cat-air"] .kartu .rk-kartu{width:150px;top:-26px;right:-30px}
+html[data-bunga="cat-air"] .ayat .lili-ayat{width:clamp(200px,56vw,300px);right:-40px;bottom:-26px}
+html[data-bunga="cat-air"] .penutup .sprig{width:clamp(190px,54vw,300px);top:-24px}
+html[data-bunga="cat-air"] .penutup .rk-tutup-ki{left:-50px;transform:rotate(-18deg)}
+html[data-bunga="cat-air"] .penutup .rk-tutup-ka{right:-50px;transform:rotate(18deg) scaleX(-1)}
+html[data-bunga="cat-air"][data-pembuka="rustic"] .ap-bunga{width:66%;right:-6%;top:-22%;transform:rotate(-8deg)}
