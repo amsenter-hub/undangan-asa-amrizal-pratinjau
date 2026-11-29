@@ -22,7 +22,7 @@
         return `<a href="?${u.toString()}"${aktif ? ' class="aktif"' : ""}>${teks}</a>`;
       };
       const bar = document.createElement("nav"); bar.className = "pemilih"; bar.setAttribute("aria-label", "Pilih versi desain");
-      const aktifPembuka = (q.get("pembuka") || "cover");
+      const aktifPembuka = (q.get("pembuka") || "rustic");
       const linkP = (v, teks) => { const u = new URLSearchParams(q); u.set("pembuka", v); return `<a href="?${u.toString()}"${aktifPembuka === v ? ' class="aktif"' : ""}>${teks}</a>`; };
       bar.innerHTML = `<span class="baris">${linkP("cover", "Cover") + linkP("rustic", "Amplop polos") + linkP("rustic-bunga", "Amplop bunga")}</span>` +
         `<span class="baris">${link("bunga", "mawar", "Mawar") + link("bunga", "ladang", "Ladang") + link("bunga", "campuran", "Campuran") + link("bunga", "nasturtium", "Nasturtium")}</span>`;

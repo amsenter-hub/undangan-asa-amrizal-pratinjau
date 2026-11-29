@@ -23,15 +23,15 @@ window.UNDANGAN = {
   inisial: "AA",
   tempatSingkat: "Bukit Daun, Kediri", // tampil di cover
   namaHariMinggu: "Ahad",
-  hashtag: "#AManahUntukAsa",
+  hashtag: "#AMazingdayswithASA",
 
   // Tanggal utama untuk cover dan hitung mundur (mulai akad)
-  tanggalUtama: "2027-01-03T08:30:00+07:00",
+  tanggalUtama: "2027-01-03T09:00:00+07:00",
 
   acara: [
     {
       nama: "Akad Nikah",
-      mulai: "2027-01-03T08:30:00+07:00",
+      mulai: "2027-01-03T09:00:00+07:00",
       selesai: "2027-01-03T10:00:00+07:00",
       jamPasti: true,
       zona: "WIB",
@@ -59,7 +59,7 @@ window.UNDANGAN = {
       isi: "Empat tahun menjadi teman belajar dan bermain, saling menemani dari masa pandemi Covid-19 hingga wisuda." },
     { waktu: "September 2023", judul: "Wisuda Bersama", foto: "cerita-3.jpg", ikon: "toga",
       isi: "Kami mengenakan toga di hari yang sama dan menutup masa kuliah sebagai sahabat." },
-    { waktu: "2 Agustus 2025", judul: "Awal Mula Jadian", foto: "cerita-4.jpg", ikon: "hati",
+    { waktu: "Agustus 2025", judul: "Awal Mula Jadian", foto: "cerita-4.jpg", ikon: "hati",
       isi: "Kami memutuskan untuk melangkah bersama, walaupun terpisah jarak Jakarta – Bandung." },
     { waktu: "2025 – 2026", judul: "Menjalani LDR", foto: "cerita-5.jpg", ikon: "video",
       isi: "Dua minggu sekali bergantian menempuh Bandung – Jakarta. Dari jarak itu kami belajar sabar dan saling percaya." },
@@ -70,7 +70,8 @@ window.UNDANGAN = {
   galeri: [
     "galeri-01.jpg", "galeri-02.jpg", "galeri-03.jpg", "galeri-04.jpg", "galeri-05.jpg",
     "galeri-06.jpg", "galeri-07.jpg", "galeri-08.jpg", "galeri-09.jpg", "galeri-10.jpg",
-    "galeri-11.jpg", "galeri-12.jpg"
+    "galeri-11.jpg", "galeri-12.jpg", "galeri-13.jpg",
+    "galeri-14.jpg", "galeri-15.jpg", "galeri-16.jpg", "galeri-17.jpg"
   ],
 
   // Kosong = amplop digital disembunyikan.
