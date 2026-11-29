@@ -21,12 +21,13 @@
     var q = new URLSearchParams(location.search), h = document.documentElement;
     h.setAttribute("data-tema", q.get("tema") === "terang" ? "terang" : q.get("tema") === "gelap" ? "gelap" : "gelap");
     h.setAttribute("data-grain", q.get("grain") === "0" ? "0" : "1");
+    var p = q.get("pembuka"); h.setAttribute("data-pembuka", p === "rustic" || p === "penuh" ? p : "cover");
   })();
 </script>
 <script>
   // Cek versi: bila browser masih menyimpan halaman lama di cache, muat ulang sekali ke versi terbaru.
   // Saat memperbarui undangan: naikkan angka ini, isi versi.txt, dan ?v= pada CSS/JS dengan angka yang sama.
-  window.VERSI = "12";
+  window.VERSI = "13";
   fetch("versi.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
     v = (v || "").trim();
     if (!v || v === window.VERSI) return;
@@ -44,18 +45,12 @@
 <link rel="stylesheet" href="vendor/css/swiper-bundle.min.css">
 <link rel="stylesheet" href="vendor/css/glightbox.min.css">
 <link rel="stylesheet" href="vendor/css/sakura.min.css">
-<link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="tema-rustic.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="tema-rustic.css?v=13">
 </head>
 <body class="terkunci">
 <div id="progres" aria-hidden="true"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="goresan" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="t"/>
-    <feDisplacementMap in="SourceGraphic" in2="t" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
 
 <!-- Monogram AA varian 1: dua A bertumpuk, A kedua miring, ekor melengkung -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -66,12 +61,26 @@
   </symbol>
 </svg>
 
+<!-- AMPLOP PEMBUKA (opsional, ?pembuka=rustic | penuh): ketukan pertama membuka amplop & memutar lagu -->
+<div id="amplopPembuka" role="button" tabindex="0" aria-label="Buka amplop undangan">
+  <div class="ap-isi">
+    <div class="ap-amplop">
+      <div class="ap-belakang"></div>
+      <div class="ap-kartu"><small>The Wedding of</small><p>Asa <span class="dan">&amp;</span> Amrizal</p><span>03 · 01 · 2027</span></div>
+      <div class="ap-depan"></div>
+      <div class="ap-tutup"></div>
+      <span class="ap-tali ap-tali-v"></span><span class="ap-tali ap-tali-h"></span>
+      <img class="ap-bunga" src="assets/bunga/bunga-merah.webp" alt="" decoding="async">
+      <img class="ap-bunga2" src="assets/bunga/bunga-bawah.webp" alt="" decoding="async">
+      <span class="ap-segel" aria-hidden="true">AA</span>
+      <p class="ap-tamu">Kepada Yth.<br><b id="apNama">Tamu Undangan</b></p>
+    </div>
+    <p class="ap-ajak"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg>Ketuk segel untuk membuka</p>
+  </div>
+</div>
+
 <!-- COVER -->
 <section id="cover" aria-label="Sampul undangan">
-  <svg class="lili lili-ka" viewBox="-20 -260 220 280" aria-hidden="true"></svg>
-  <svg class="lili lili-ki" viewBox="-20 -260 220 280" aria-hidden="true"></svg>
-  <svg class="rangkai rk-cover-ka" viewBox="-130 -170 260 190" aria-hidden="true"></svg>
-  <svg class="rangkai rk-cover-ki" viewBox="-130 -170 260 190" aria-hidden="true"></svg>
   <div id="hujanCover" class="hujan" aria-hidden="true"></div>
   <div class="cover-isi">
     <svg class="monogram" viewBox="0 0 220 170" role="img" aria-label="Monogram AA">
@@ -109,8 +118,6 @@
     <!-- SAMBUTAN -->
     <section class="sambutan">
       <div class="foto-wrap"><div class="foto-sambutan" style="background-image:url('assets/img/sampul.jpg')"></div></div>
-      <svg class="rangkai rk-ka" viewBox="-130 -170 260 190" aria-hidden="true"></svg>
-      <svg class="rangkai rk-ki" viewBox="-130 -170 260 190" aria-hidden="true"></svg>
       <div class="pita">
         <p class="kecil">Bismillahirrahmanirrahim</p>
         <h2 class="nama-besar pisah-scroll"><span data-isi="wanita.panggilan">Asa</span> <span class="dan">&amp;</span> <span data-isi="pria.panggilan">Amrizal</span></h2>
@@ -127,7 +134,7 @@
 
     <!-- AYAT -->
     <section class="bagian ayat">
-      <svg class="lili lili-ayat" viewBox="-20 -260 220 280" aria-hidden="true"></svg>
+      <span class="sprig lili-ayat" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" src="assets/bunga/bunga-krem.webp" alt="" loading="lazy" decoding="async"></span></span>
       <span class="ikon" data-ikon="quran" data-anim></span>
       <p class="salam" data-anim>Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <p class="arab" lang="ar" dir="rtl" data-anim>وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً</p>
@@ -222,7 +229,8 @@
     <!-- PENUTUP -->
     <section class="bagian penutup">
       <div class="foto-penutup" style="background-image:url('assets/img/penutup.jpg')"></div>
-      <svg class="rangkai rk-lengkung" viewBox="-200 -230 400 250" aria-hidden="true"></svg>
+      <span class="sprig rk-tutup-ki" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" src="assets/bunga/bunga-atas.webp" alt="" loading="lazy" decoding="async"></span></span>
+      <span class="sprig rk-tutup-ka" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" src="assets/bunga/bunga-merah.webp" alt="" loading="lazy" decoding="async"></span></span>
       <div id="hujanPenutup" class="hujan" aria-hidden="true"></div>
       <div class="penutup-isi">
         <p data-anim>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
@@ -244,20 +252,17 @@
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg>
 </button>
 
-<script src="data.js?v=12"></script>
-<script src="flora.js?v=12"></script>
-<script src="ikon.js?v=12"></script>
+<script src="data.js?v=13"></script>
+<script src="ikon.js?v=13"></script>
 <script src="vendor/js/gsap.min.js"></script>
 <script src="vendor/js/ScrollTrigger.min.js"></script>
 <script src="vendor/js/SplitText.min.js"></script>
 <script src="vendor/js/DrawSVGPlugin.min.js"></script>
-<script src="vendor/js/MorphSVGPlugin.min.js"></script>
 <script src="vendor/js/lenis.min.js"></script>
 <script src="vendor/js/sakura.min.js"></script>
-<script src="vendor/js/confetti.browser.js"></script>
 <script src="vendor/js/swiper-bundle.min.js"></script>
 <script src="vendor/js/glightbox.min.js"></script>
-<script src="script.js?v=12"></script>
-<script src="anim.js?v=12"></script>
+<script src="script.js?v=13"></script>
+<script src="anim.js?v=13"></script>
 </body>
 </html>

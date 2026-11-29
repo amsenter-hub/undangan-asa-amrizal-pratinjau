@@ -9,7 +9,7 @@ window.UNDANGAN = {
     lengkap: "Asa Nursiwi Widodo",
     keterangan: "Putri kedua dari",
     orangTua: "Bapak Widodo & Ibu Sukarti",
-    instagram: "asnrsw17",
+    instagram: "asanrsw17",
     foto: "assets/img/asa.jpg"
   },
   pria: {
@@ -63,7 +63,7 @@ window.UNDANGAN = {
       isi: "Kami memutuskan untuk melangkah bersama, walaupun terpisah jarak Jakarta – Bandung." },
     { waktu: "2025 – 2026", judul: "Menjalani LDR", foto: "cerita-5.jpg", ikon: "video",
       isi: "Dua minggu sekali bergantian menempuh Bandung – Jakarta. Dari jarak itu kami belajar sabar dan saling percaya." },
-    { waktu: "16 Agustus 2026", judul: "Lamaran", foto: "cerita-6.jpg", ikon: "cincin",
+    { waktu: "16 Agustus 2026", judul: "Lamaran", foto: "cerita-6.jpg", ikon: "kado",
       isi: "Amrizal dan keluarga datang ke Kediri menyampaikan niat baiknya, dan kami mulai menyiapkan hari ini." }
   ],
 

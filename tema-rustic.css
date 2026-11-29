@@ -8,10 +8,13 @@
 :root{
   --hutan:#2B3520; --hutan2:#1F2717; --hutan3:#37432A; --burgundy:#5A1A24; --burgundy2:#3E1018; --karat:#C2502A; --karat2:#A8401E;
   --peach:#EBA57E; --krem:#F1E7D4; --krem2:#E2D3B6; --gading-kertas:#F4ECDC; --emas:#E3C47C; --tinta:#2B2219; --redup-hangat:#6E5C49;
-  --butir:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-  --butir-gelap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-  --bintik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 .5'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23m)'/%3E%3C/svg%3E");
-  --noda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 -.7 .38'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23m)'/%3E%3C/svg%3E");
+  /* v5: tekstur berupa gambar kecil siap pakai (dulu filter SVG yang berat dihitung ulang oleh browser) */
+  --butir:url(assets/img/butir-terang.png);
+  --butir-gelap:url(assets/img/butir-gelap.png);
+  --bintik:url(assets/img/bintik.png);
+  --noda:url(assets/img/bintik.png);
+  /* warna teks aksen: merah (bukan oranye) */
+  --merah:#9E1B1F; --merah2:#7E1418; --merah-terang:#E5685C;
   --hutan-tekstur:var(--butir),var(--bintik),radial-gradient(ellipse at 25% 15%,var(--hutan3) 0,transparent 60%),var(--hutan);
   --burgundy-tekstur:var(--butir),var(--bintik),radial-gradient(ellipse at 70% 10%,#6E2330 0,transparent 60%),var(--burgundy);
   --kertas-tekstur:var(--butir-gelap),var(--noda),var(--gading-kertas);
@@ -21,7 +24,7 @@
 /* ---------- Variabel per versi ---------- */
 html[data-tema="gelap"]{
   --latar:var(--hutan-tekstur); --latar-polos:var(--hutan); --latar-selang:var(--burgundy-tekstur);
-  --teks:#EDE3CF; --teks-redup:#CDBFA6; --judul:#F1E7D4; --aksen:var(--peach); --garis-tema:rgba(241,231,212,.28);
+  --teks:#EDE3CF; --teks-redup:#CDBFA6; --judul:#F1E7D4; --aksen:var(--merah-terang); --garis-tema:rgba(241,231,212,.28);
   --lukisan:url(assets/img/latar-bunga-gelap.jpg); --lapis-lukisan:rgba(20,26,14,.42);
   --pita:var(--burgundy-tekstur); --panel-lapis:rgba(31,39,23,.9);
 }
@@ -33,10 +36,9 @@ html[data-tema="terang"]{
 }
 
 /* ---------- Grain film tipis di atas semuanya ---------- */
-html[data-grain="1"] body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.5;
-  background:var(--butir);background-size:180px 180px;animation:grain 1.2s steps(5) infinite}
-html[data-tema="terang"][data-grain="1"] body::after{background:var(--butir-gelap);background-size:180px 180px;opacity:.6}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+html[data-grain="1"] body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.55;background:var(--butir);background-size:192px 192px}
+html[data-tema="terang"][data-grain="1"] body::after{background:var(--butir-gelap);background-size:192px 192px;opacity:.6}
+
 
 /* ---------- Dasar ---------- */
 html,body{background:var(--latar-polos)}
@@ -52,10 +54,10 @@ main{background:var(--latar);box-shadow:0 0 60px rgba(0,0,0,.35)}
 .label p{font:italic 500 17px "Cormorant Garamond",serif;color:var(--teks-redup);border-top-color:var(--garis-tema)}
 html[data-tema="terang"] .label p{color:var(--aksen)}
 
-/* Tombol: kotak sederhana oranye karat bernuansa cetak (garis tipis di dalam) */
-.tombol{border-radius:3px;background:var(--karat);color:#FFF6EA;font:700 14px Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+/* Tombol: kotak sederhana merah bernuansa cetak (garis tipis di dalam) */
+.tombol{border-radius:3px;background:var(--merah);color:#FFF6EA;font:700 14px Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;
   box-shadow:inset 0 0 0 1px rgba(255,240,220,.35),0 8px 18px rgba(0,0,0,.25);min-height:48px;padding:12px 24px}
-.tombol:hover{background:var(--karat2)}
+.tombol:hover{background:var(--merah2)}
 .tombol.garis{background:transparent;color:var(--aksen);border:1px solid currentColor;box-shadow:none}
 html[data-tema="gelap"] .tombol.garis{color:var(--krem)}
 .salin.tersalin{background:var(--hutan);color:var(--krem)}
@@ -74,21 +76,23 @@ html[data-tema="gelap"] .tombol.garis{color:var(--krem)}
 .kartu-bayang{filter:drop-shadow(0 16px 26px rgba(0,0,0,.28))}
 
 /* ---------- Ikon bergaya cap/stempel goresan tangan ---------- */
-.ikon,.garis-waktu .tanda{background:var(--kartu-tekstur);border:1.5px solid var(--burgundy);box-shadow:0 0 0 4px var(--latar-polos),0 0 0 5.5px var(--emas);filter:url(#goresan)}
-html[data-tema="terang"] .ikon,html[data-tema="terang"] .garis-waktu .tanda{box-shadow:0 0 0 4px var(--gading-kertas),0 0 0 5.5px var(--karat)}
+.ikon,.garis-waktu .tanda{background:var(--kartu-tekstur);border:1.5px solid var(--burgundy);border-radius:47% 53% 50% 50% / 52% 46% 54% 48%;box-shadow:0 0 0 4px var(--latar-polos),0 0 0 5.5px var(--emas)}
+.ikon-gbr{display:block;width:34px;height:34px;background:var(--hutan);-webkit-mask:var(--ikon) center/contain no-repeat;mask:var(--ikon) center/contain no-repeat}
+.ikon-kecil .ikon-gbr{width:28px;height:28px} .garis-waktu .tanda .ikon-gbr{width:26px;height:26px} .ikon-inline .ikon-gbr{display:inline-block;width:20px;height:20px;vertical-align:-4px;background:var(--merah)}
+html[data-tema="terang"] .ikon,html[data-tema="terang"] .garis-waktu .tanda{box-shadow:0 0 0 4px var(--gading-kertas),0 0 0 5.5px var(--merah)}
 .ikon svg,.tanda svg,.ikon-inline svg{stroke:var(--hutan);stroke-width:1.7}
-.ikon .aksen,.tanda .aksen,.ikon-inline .aksen{stroke:var(--karat)}
+
 .kartu .ikon,.form .ikon{box-shadow:0 0 0 4px var(--krem),0 0 0 5.5px var(--emas)}
-.ikon-inline svg{filter:url(#goresan)}
+
 
 /* ---------- Cover: lukisan bunga, satu layar pembuka ---------- */
 #cover{background:linear-gradient(180deg,rgba(20,26,14,.05) 0,rgba(20,26,14,.35) 18%,rgba(20,26,14,.82) 36%,rgba(20,26,14,.93) 100%),var(--lukisan) center top/cover;color:var(--krem)}
 html[data-tema="terang"] #cover{background:linear-gradient(180deg,rgba(244,236,220,0) 0,rgba(244,236,220,.45) 18%,rgba(244,236,220,.9) 34%,rgba(244,236,220,.97) 100%),var(--lukisan) center top/cover;color:var(--hutan)}
-#cover .rk-cover-ka{display:none}
-#cover .rk-cover-ki{width:clamp(150px,38vw,230px);left:-50px;bottom:-30px}
-html[data-tema="terang"] #cover .dan,html[data-tema="terang"] .pita .dan{color:var(--karat)}
+
+
+html[data-tema="terang"] #cover .dan,html[data-tema="terang"] .pita .dan{color:var(--merah)}
 #cover .cover-isi{align-self:end;padding-bottom:max(48px,6vh)}
-#cover .lili{opacity:.35}
+
 html[data-tema="terang"] .judul-cover{border-left-color:var(--hutan)} html[data-tema="terang"] .titik{background:var(--hutan)}
 html[data-tema="terang"] .nama-cover{color:var(--hutan);border-bottom-color:rgba(43,53,32,.5)}
 html[data-tema="terang"] .lokasi-cover,html[data-tema="terang"] #cover .kecil{color:var(--burgundy)}
@@ -109,14 +113,14 @@ html[data-tema="terang"] #cover .monogram .mono-ekor{fill:none}
 .hitung div{border-radius:0;background:transparent;border:0;border-left:1px solid rgba(227,196,124,.35)}
 .hitung div:first-child{border-left:0}
 .hitung b{font:400 clamp(36px,10vw,48px)/1 "Cormorant Garamond",serif;color:var(--krem)}
-.hitung div:last-child b{color:var(--peach)}
+.hitung div:last-child b{color:var(--merah-terang)}
 .hitung span{font:700 10px Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D8CBB0}
 
 /* ---------- Ayat ---------- */
 .salam,.arab,.sumber{color:var(--judul)}
 html[data-tema="gelap"] .arab{color:var(--emas)}
 .terjemah{color:var(--teks)}
-.lili-ayat{opacity:.22}
+.ayat .lili-ayat{right:-30px;bottom:-20px;width:clamp(170px,44vw,250px);opacity:.9}
 
 /* ---------- Mempelai: di atas lukisan, profil di dalam kartu krem ---------- */
 .mempelai{background:linear-gradient(var(--lapis-lukisan),var(--lapis-lukisan)),var(--lukisan) center top/130% auto repeat-y;background-color:var(--latar-polos);padding-top:80px}
@@ -132,9 +136,10 @@ html[data-tema="terang"] .mempelai .pengantar{text-shadow:none;background:rgba(2
   mask:radial-gradient(circle 20px at 0 0,#0000 98%,#000) top left,radial-gradient(circle 20px at 100% 0,#0000 98%,#000) top right,radial-gradient(circle 20px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle 20px at 100% 100%,#0000 98%,#000) bottom right;
   mask-size:51% 51%;mask-repeat:no-repeat}
 .profil .bingkai{width:clamp(200px,58vw,270px);border-color:#FBF6EC;box-shadow:0 0 0 1px #C9B48E,0 14px 30px rgba(43,34,25,.2)}
-.profil .rk-profil{right:-4%;bottom:0;width:46%}
-#profilPria .rk-profil{left:-4%}
-.kartu .rk-kartu{top:4px;right:4px;width:96px}
+.profil .rk-profil{right:-2%;bottom:-2%;width:44%}
+#profilPria .rk-profil{left:-2%;right:auto}
+#profilPria .rk-profil .sprig-img{transform:scaleX(-1)}
+.kartu .rk-kartu{top:-18px;right:-22px;width:92px;opacity:.9}
 .profil h3{font:400 clamp(54px,14vw,68px)/1 Italianno,cursive;color:var(--burgundy)}
 .profil .lengkap{color:var(--tinta)} .profil .ortu{color:var(--redup-hangat)} .profil .ortu b{color:var(--tinta)}
 .profil .ig{background:transparent;border-color:#C9B48E;color:var(--burgundy);border-radius:3px}
@@ -145,7 +150,7 @@ html[data-tema="terang"] .mempelai .pengantar{text-shadow:none;background:rgba(2
 html[data-tema="gelap"] .acara > .label,html[data-tema="gelap"] .galeri > .label{color:var(--emas)}
 .acara .kartu h3,.amplop .bank{font:400 50px/1 Italianno,cursive;color:var(--burgundy)}
 .acara .hari,.acara .tempat{color:var(--tinta)} .acara .alamat,.amplop .an{color:var(--redup-hangat)}
-.acara .jam{color:var(--karat)}
+.acara .jam{color:var(--merah)}
 .acara .kartu .tombol.garis,.amplop .kartu .tombol.garis{color:var(--burgundy)}
 .amplop,.cerita{background:var(--latar)}
 .rsvp{background:linear-gradient(var(--lapis-lukisan),var(--lapis-lukisan)),var(--lukisan) center top/130% auto repeat-y;background-color:var(--latar-polos)}
@@ -165,9 +170,9 @@ html[data-tema="gelap"] .rsvp .ucapan h3,html[data-tema="gelap"] .rsvp .ucapan-s
 .ucapan .siapa{color:var(--burgundy)}
 
 /* ---------- Cerita: polaroid kertas, garis waktu ---------- */
-.garis-waktu::before{background:linear-gradient(var(--karat),var(--emas))}
-.garis-waktu .w{color:var(--karat)}
-html[data-tema="gelap"] .garis-waktu .w{color:var(--peach)}
+.garis-waktu::before{background:linear-gradient(var(--merah-terang),var(--emas))}
+.garis-waktu .w{color:var(--merah)}
+html[data-tema="gelap"] .garis-waktu .w{color:var(--merah-terang)}
 .garis-waktu h3{font:400 44px/1 Italianno,cursive;color:var(--judul)}
 .garis-waktu p{color:var(--teks-redup)}
 .foto-cerita{background:#FBF6EC;border:0;border-radius:1px;box-shadow:0 14px 28px rgba(0,0,0,.3)}
@@ -192,3 +197,97 @@ footer{background:var(--hutan2);color:#CDBFA6}
 .pemilih{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:95;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(15,18,10,.86);box-shadow:0 8px 20px rgba(0,0,0,.4);font:700 12px Lato,sans-serif}
 .pemilih a{color:#e9dfc8;text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap}
 .pemilih a.aktif{background:var(--emas);color:var(--tinta)}
+
+/* ---------- Bunga potongan lukisan (v5): ringan, goyang dengan CSS ---------- */
+.sprig{position:absolute;display:block;pointer-events:none;z-index:2;line-height:0}
+.sprig-gerak{display:block;transform-origin:50% 100%;will-change:transform}
+.sprig-img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:goyang-bunga 3.6s ease-in-out infinite alternate;animation-play-state:paused;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.sprig.terlihat .sprig-img,.ayat .sprig .sprig-img{animation-play-state:running}
+.sprig:nth-of-type(2n) .sprig-img{animation-duration:4.3s;animation-delay:-1.2s}
+.rk-profil .sprig-img{animation-duration:3.2s}
+@keyframes goyang-bunga{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+#profilPria .rk-profil .sprig-img{animation-name:goyang-bunga-cermin}
+@keyframes goyang-bunga-cermin{from{transform:scaleX(-1) rotate(-4deg)}to{transform:scaleX(-1) rotate(4deg)}}
+.penutup .sprig{z-index:2;width:clamp(170px,46vw,260px);top:-10px}
+.penutup .rk-tutup-ki{left:-40px;transform:rotate(155deg)}
+.penutup .rk-tutup-ka{right:-40px;transform:rotate(-155deg) scaleX(-1)}
+.penutup .sprig .sprig-img{animation-play-state:running}
+.gerak-kurang .sprig-img{animation-duration:6s}
+/* Kata hasil pemisahan teks (tanpa mask): ruang ekstra agar ujung huruf kaligrafi tidak terpotong */
+.kata{display:inline-block;padding:0 .04em .08em;margin:0 -.04em -.08em}
+
+/* ---------- Amplop pembuka (v5) ---------- */
+#amplopPembuka{display:none}
+html[data-pembuka="rustic"] #amplopPembuka,html[data-pembuka="penuh"] #amplopPembuka{display:grid;position:fixed;inset:0;z-index:58;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:var(--hutan-tekstur);transition:opacity .7s ease .1s,visibility .7s .1s}
+#amplopPembuka.selesai{opacity:0;visibility:hidden;pointer-events:none}
+#amplopPembuka:focus-visible{outline:3px solid var(--emas);outline-offset:-10px}
+.ap-isi{display:grid;justify-items:center;gap:26px}
+.ap-amplop{position:relative;perspective:1100px}
+.ap-belakang,.ap-depan,.ap-tutup{position:absolute;inset:0}
+.ap-kartu{position:absolute;left:7%;right:7%;top:8%;bottom:12%;z-index:1;display:grid;place-content:center;text-align:center;gap:2px;color:var(--tinta);
+  background:var(--kartu-tekstur);box-shadow:0 2px 10px rgba(0,0,0,.2);transition:transform 1s cubic-bezier(.3,1.25,.5,1) .75s}
+.ap-kartu small{font:italic 500 14px "Cormorant Garamond",serif;color:var(--redup-hangat)}
+.ap-kartu p{margin:0;font:400 30px/1.05 "Bodoni Moda",serif;color:var(--hutan)} .ap-kartu .dan{color:var(--merah)}
+.ap-kartu span{font:600 12px Lato,sans-serif;letter-spacing:.2em;color:var(--merah)}
+.ap-depan{z-index:2} .ap-tutup{z-index:3;transform-origin:50% 0;transition:transform .8s cubic-bezier(.6,0,.3,1) .25s,z-index 0s .65s}
+.ap-segel{position:absolute;z-index:5;left:50%;width:62px;height:62px;margin-left:-31px;display:grid;place-items:center;
+  border-radius:47% 53% 49% 51% / 52% 47% 53% 48%;font:italic 600 21px "Bodoni Moda",serif;color:var(--emas);letter-spacing:-.04em;
+  background:radial-gradient(circle at 34% 30%,#9B2F38,#6B1520 55%,#4A0D15);box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),inset 0 0 0 7px rgba(227,196,124,.25),0 4px 10px rgba(0,0,0,.45);
+  transition:transform .4s ease,opacity .35s ease}
+.ap-tali{position:absolute;z-index:4;background:repeating-linear-gradient(90deg,#C9A574 0 3px,#A9814F 3px 5px);opacity:.95;transition:opacity .3s}
+.ap-bunga,.ap-bunga2{position:absolute;z-index:4;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));transition:opacity .4s}
+.ap-tamu{position:absolute;z-index:4;margin:0;font:400 24px/1 Italianno,cursive;color:var(--tinta);transition:opacity .3s}
+.ap-tamu b{font-weight:400;font-size:30px}
+.ap-ajak{display:inline-flex;align-items:center;gap:8px;margin:0;font:700 12px Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--krem);opacity:.9}
+.ap-ajak svg{animation:angguk 1.6s ease-in-out infinite}
+/* Saat dibuka */
+#amplopPembuka.buka .ap-segel{transform:scale(1.25);opacity:0}
+#amplopPembuka.buka .ap-tali,#amplopPembuka.buka .ap-tamu,#amplopPembuka.buka .ap-bunga{opacity:0}
+#amplopPembuka.buka .ap-tutup{transform:rotateX(180deg);z-index:0}
+#amplopPembuka.buka .ap-ajak{opacity:0;transition:opacity .3s}
+
+/* Varian 1: amplop rustic kertas kraft + tali goni + bunga terselip */
+html[data-pembuka="rustic"] .ap-amplop{width:min(84vw,340px);aspect-ratio:1.42}
+html[data-pembuka="rustic"] .ap-belakang{background:var(--butir-gelap),linear-gradient(#8F6A42,#7A5835);border-radius:4px}
+html[data-pembuka="rustic"] .ap-depan{background:var(--butir-gelap),var(--bintik),repeating-linear-gradient(112deg,rgba(80,52,24,.07) 0 1px,transparent 1px 6px),#B98D5E;
+  clip-path:polygon(0 28%,50% 62%,100% 28%,100% 100%,0 100%);border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+html[data-pembuka="rustic"] .ap-tutup{background:var(--butir-gelap),var(--bintik),#A97E50;clip-path:polygon(0 0,100% 0,50% 62%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+html[data-pembuka="rustic"] .ap-segel{top:calc(62% - 31px)}
+html[data-pembuka="rustic"] .ap-tali-v{left:72%;top:-4%;bottom:-4%;width:5px}
+html[data-pembuka="rustic"] .ap-tali-h{top:78%;left:-4%;right:-4%;height:5px;background:repeating-linear-gradient(0deg,#C9A574 0 3px,#A9814F 3px 5px)}
+html[data-pembuka="rustic"] .ap-bunga{width:44%;right:8%;top:-30%;transform:rotate(14deg)}
+html[data-pembuka="rustic"] .ap-bunga2{display:none}
+html[data-pembuka="rustic"] .ap-tamu{left:8%;bottom:9%;color:#3A2614}
+html[data-pembuka="rustic"] #amplopPembuka.buka .ap-kartu{transform:translateY(-62%)}
+
+/* Varian 2: amplop penuh layar, beludru burgundy */
+html[data-pembuka="penuh"] .ap-isi{position:absolute;inset:0;gap:0}
+html[data-pembuka="penuh"] .ap-amplop{position:absolute;inset:0}
+html[data-pembuka="penuh"] .ap-belakang{background:#2A0A10}
+html[data-pembuka="penuh"] .ap-depan{background:var(--burgundy-tekstur);clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%)}
+html[data-pembuka="penuh"] .ap-tutup{background:var(--butir),var(--bintik),linear-gradient(180deg,#6E2330,#5A1A24);clip-path:polygon(0 0,100% 0,50% 46%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+html[data-pembuka="penuh"] .ap-segel{top:calc(46% - 38px);width:76px;height:76px;margin-left:-38px;font-size:26px}
+html[data-pembuka="penuh"] .ap-tali{display:none}
+html[data-pembuka="penuh"] .ap-kartu{left:10%;right:10%;top:16%;bottom:auto;height:42%}
+html[data-pembuka="penuh"] .ap-bunga{width:min(52vw,250px);left:-40px;bottom:-30px;transform:rotate(20deg)}
+html[data-pembuka="penuh"] .ap-bunga2{width:min(48vw,230px);right:-40px;bottom:-26px;transform:rotate(-18deg) scaleX(-1)}
+html[data-pembuka="penuh"] .ap-tamu{left:0;right:0;top:62%;text-align:center;color:var(--krem)}
+html[data-pembuka="penuh"] .ap-ajak{position:absolute;left:0;right:0;bottom:max(34px,6vh);justify-content:center}
+html[data-pembuka="penuh"] #amplopPembuka.buka .ap-kartu{transform:translateY(-8%)}
+html[data-pembuka="penuh"] #amplopPembuka.buka .ap-bunga2{opacity:0}
+/* Rapikan amplop rustic: kartu tersembunyi penuh saat tertutup, nama tamu di pojok kiri bawah */
+html[data-pembuka="rustic"] .ap-kartu{top:34%;bottom:6%}
+html[data-pembuka="rustic"] .ap-tali-h{display:none}
+html[data-pembuka="rustic"] .ap-tamu{left:7%;bottom:6%;max-width:58%;font-size:19px;line-height:1.05}
+html[data-pembuka="rustic"] .ap-tamu b{font-size:25px}
+html[data-pembuka="rustic"] #amplopPembuka.buka .ap-kartu{transform:translateY(-92%)}
+.ap-kartu{opacity:0;transition:transform 1s cubic-bezier(.3,1.25,.5,1) .75s,opacity .3s ease .6s}
+#amplopPembuka.buka .ap-kartu{opacity:1}
+/* Rapikan amplop penuh: tepi tutup berlist emas, kartu tampil utuh saat dibuka */
+html[data-pembuka="penuh"] .ap-tutup{background:var(--butir),var(--bintik),linear-gradient(180deg,#86303D,#62202B);filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+html[data-pembuka="penuh"] .ap-tali-h{display:block;inset:0;width:auto;height:auto;z-index:2;opacity:1;
+  background:linear-gradient(90deg,#B8924A,#E3C47C 50%,#B8924A);clip-path:polygon(-1% 0,101% 0,50% calc(46% + 6px))}
+html[data-pembuka="penuh"] .ap-kartu{z-index:1}
+html[data-pembuka="penuh"] #amplopPembuka.buka .ap-kartu{z-index:6;transform:translateY(-6%)}
+html[data-pembuka="penuh"] #amplopPembuka.buka .ap-tali-h{opacity:0}

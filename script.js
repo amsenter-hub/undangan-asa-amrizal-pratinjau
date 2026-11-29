@@ -5,7 +5,7 @@
   const tenang = /[?&]gerak=kurang\b/.test(location.search);
   // Konfeti di kanvas sendiri tanpa worker: versi worker bawaan error saat layar berubah ukuran
   // (mis. address bar HP menghilang) ketika konfeti sedang jatuh.
-  const tembak = typeof confetti === "function" ? confetti.create(undefined, { resize: true, useWorker: false }) : null;
+  // v5: konfeti dihapus (permintaan pemilik undangan)
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const zonaIANA = { WIB: "Asia/Jakarta", WITA: "Asia/Makassar", WIT: "Asia/Jayapura" };
   const tz = (z) => zonaIANA[z] || "Asia/Jakarta";
@@ -22,7 +22,7 @@
         return `<a href="?${u.toString()}"${aktif ? ' class="aktif"' : ""}>${teks}</a>`;
       };
       const bar = document.createElement("nav"); bar.className = "pemilih"; bar.setAttribute("aria-label", "Pilih versi desain");
-      bar.innerHTML = link("tema", "gelap", "Gelap") + link("tema", "terang", "Terang") + link("grain", "1", "Grain") + link("grain", "0", "Tanpa grain");
+      bar.innerHTML = link("pembuka", "cover", "Cover") + link("pembuka", "rustic", "Amplop rustic") + link("pembuka", "penuh", "Amplop penuh") + link("grain", "1", "Grain") + link("grain", "0", "Tanpa grain");
       document.body.appendChild(bar);
     }
   }
@@ -69,7 +69,7 @@
   const ikonIG = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>';
   const profil = (p) => p ? `
     <div class="bingkai-wrap"><div class="bingkai"><img src="${esc(p.foto)}" alt="Foto ${esc(p.lengkap)}" loading="lazy"></div>
-      <svg class="rk-profil" viewBox="-130 -170 260 190" aria-hidden="true"></svg></div>
+      ${window.IKON ? IKON.sprig(p === D.wanita ? "merah" : "kuning", "rk-profil") : ""}</div>
     <h3>${esc(p.panggilan)}</h3>
     <p class="lengkap">${esc(p.lengkap)}</p>
     <span class="pemisah" aria-hidden="true"></span>
@@ -96,7 +96,7 @@
       <span class="ikon ikon-kecil">${ikon(a.ikon || (i ? "resepsi" : "akad"))}</span>
       <h3>${esc(a.nama)}</h3>
       <p class="hari">${esc(fmtTanggal(a.mulai, a.zona, { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</p>
-      <svg class="rk-kartu" viewBox="-130 -170 260 190" aria-hidden="true"></svg>
+      ${window.IKON ? IKON.sprig(i ? "kiri" : "atas", "rk-kartu") : ""}
       <p class="jam">${a.jamPasti === false ? "Jam akan dikonfirmasi" : esc(fmtTanggal(a.mulai, a.zona, { hour: "2-digit", minute: "2-digit" })) + (a.selesai ? " – " + esc(fmtTanggal(a.selesai, a.zona, { hour: "2-digit", minute: "2-digit" })) : " – selesai") + " " + esc(a.zona || "WIB")}</p>
       <p class="tempat"><span class="ikon-inline">${ikon("lokasi")}</span>${esc(a.tempat)}</p>
       <p class="alamat">${esc(a.alamat)}</p>
@@ -199,6 +199,23 @@
     if (!aktif.paused) { dimatikan = true; aktif.pause(); } else { dimatikan = false; putar(aktif); }
   });
 
+  // Amplop pembuka (opsional): ketukan membuka amplop, memutar lagu pembuka, lalu cover beranimasi
+  const amplopEl = $("#amplopPembuka");
+  const pakaiAmplop = amplopEl && getComputedStyle(amplopEl).display !== "none";
+  if (amplopEl && !pakaiAmplop) amplopEl.remove();
+  if (pakaiAmplop) {
+    if (tamu) $("#apNama").textContent = tamu;
+    const bukaAmplop = () => {
+      if (amplopEl.classList.contains("buka")) return;
+      amplopEl.classList.add("buka");
+      putar(pembuka);
+      setTimeout(() => { amplopEl.classList.add("selesai"); if (window.mulaiCover) window.mulaiCover(); }, 1750);
+      setTimeout(() => amplopEl.remove(), 2600);
+    };
+    amplopEl.addEventListener("click", bukaAmplop);
+    amplopEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bukaAmplop(); } });
+  }
+
   // Satu layar pembuka (cover): sentuhan pertama di mana saja memutar lagu pembuka.
   // Browser baru mengizinkan suara setelah ada sentuhan, jadi ada petunjuk kecil "Ketuk layar untuk musik".
   const ajakMusik = $("#ajakMusik");
@@ -228,7 +245,7 @@
     };
     if (window.sebelumTutupCover) window.sebelumTutupCover();
     if (window.bukaMulai) window.bukaMulai();
-    if (!tenang && tembak) setTimeout(() => tembak({ particleCount: 80, spread: 80, ticks: 170, origin: { y: 0.7 }, colors: ["#fbf8f2", "#e3c47c", "#fbcdd0", "#e45283", "#d25e11", "#a9b96a"] }), 120);
+
     if (typeof gsap !== "undefined") {
       gsap.set("#cover", { willChange: "transform" });
       gsap.timeline({ onComplete: tutup })
@@ -321,7 +338,7 @@
       const daftarEl = $("#bagianUcapan");
       if (window.lenis) window.lenis.scrollTo(daftarEl, { offset: -40 }); else daftarEl.scrollIntoView({ behavior: "smooth", block: "start" });
       if (window.ucapanBaru) window.ucapanBaru();
-      if (!tenang && tembak) { let hati; try { hati = confetti.shapeFromPath({ path: "M167 72c19-38 37-52 69-52 42 0 72 31 72 74 0 67-71 109-141 177C97 203 26 161 26 94c0-43 30-74 72-74 32 0 50 14 69 52z" }); } catch (e2) {} tembak({ particleCount: 70, spread: 80, origin: { y: 0.8 }, scalar: 1.6, shapes: hati ? [hati] : undefined, colors: ["#e45283", "#fbcdd0", "#e3c47c", "#d25e11"] }); }
+
     } catch (err) {
       pesan.textContent = "Maaf, belum berhasil terkirim. Coba lagi sebentar lagi."; pesan.classList.add("galat");
     } finally { tombol.disabled = false; }

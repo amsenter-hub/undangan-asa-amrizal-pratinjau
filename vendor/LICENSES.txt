@@ -217,3 +217,7 @@ Copyright 2019 Jeroen Hammann
 Logo bank (assets/img/logo-*.svg) dari Wikimedia Commons, lisensi Public domain:
 - Bank_Mandiri_logo_2016.svg  https://commons.wikimedia.org/wiki/File:Bank_Mandiri_logo_2016.svg
 - BANK_BRI_logo.svg           https://commons.wikimedia.org/wiki/File:BANK_BRI_logo.svg
+
+Ikon (assets/ikon/*.png): "Doodle Icons" oleh Khushmeen Sidhu, lisensi CC0 1.0 (diambil dari paket CTAN doodle-icons).
+Bunga hiasan (assets/bunga/*.webp) dan latar lukisan (assets/img/latar-bunga-*.jpg): potongan/olahan "Nasturtiums", Louis Prang & Co., domain publik (Artvee).
+Tekstur kertas & grain (assets/img/butir-*.png, bintik.png): dibuat sendiri.

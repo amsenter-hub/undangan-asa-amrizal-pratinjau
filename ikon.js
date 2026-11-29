@@ -23,11 +23,21 @@ window.IKON = (() => {
     toga: '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11.2v4.3c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.3"/><path class="aksen" d="M21.5 9v5.5"/>',
     video: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle class="aksen" cx="12" cy="10" r="2.4"/><path d="M8.6 16c.8-1.6 2-2.3 3.4-2.3s2.6.7 3.4 2.3M10.5 19h3"/>'
   };
-  const svg = (nama) => P[nama] ? `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${P[nama]}</svg>` : "";
+  // v5: ikon goresan tangan "Doodle Icons" (Khushmeen Sidhu, CC0) sebagai mask PNG, warnanya mengikuti CSS
+  const DOODLE = { quran: "doa", cincin: "hati", kalender: "kalender", hati: "detak", kamera: "kamera", amplop: "amplop",
+    kado: "kado", surat: "pena", pesan: "pesan", akad: "hati", resepsi: "musik", lokasi: "lokasi", kampus: "rumah",
+    buku: "penanda", toga: "bintang", video: "video" };
+  const svg = (nama) => {
+    const g = DOODLE[nama] || (nama === "cincin" ? "hati" : null);
+    if (g) return `<span class="ikon-gbr" style="--ikon:url(assets/ikon/${g}.png)" aria-hidden="true"></span>`;
+    return P[nama] ? `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${P[nama]}</svg>` : "";
+  };
+  // Bunga potongan lukisan Prang (gambar transparan) untuk hiasan sudut
+  const sprig = (nama, kelas = "") => `<span class="sprig ${kelas}" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" src="assets/bunga/bunga-${nama}.webp" alt="" loading="lazy" decoding="async"></span></span>`;
   // Logo resmi dari Wikimedia Commons (Public domain): Bank_Mandiri_logo_2016.svg, BANK_BRI_logo.svg
   const BANK = {
     mandiri: '<img class="logo-bank" src="assets/img/logo-mandiri.svg" alt="Bank Mandiri" width="137" height="40">',
     bri: '<img class="logo-bank" src="assets/img/logo-bri.svg" alt="Bank BRI" width="168" height="40">'
   };
-  return { svg, bank: (k) => BANK[k] || "" };
+  return { svg, sprig, bank: (k) => BANK[k] || "" };
 })();
