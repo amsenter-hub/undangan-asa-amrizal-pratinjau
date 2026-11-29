@@ -30,7 +30,7 @@
 <script>
   // Cek versi: bila browser masih menyimpan halaman lama di cache, muat ulang sekali ke versi terbaru.
   // Saat memperbarui undangan: naikkan angka ini, isi versi.txt, dan ?v= pada CSS/JS dengan angka yang sama.
-  window.VERSI = "17";
+  window.VERSI = "18";
   fetch("versi.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
     v = (v || "").trim();
     if (!v || v === window.VERSI) return;
@@ -48,8 +48,8 @@
 <link rel="stylesheet" href="vendor/css/swiper-bundle.min.css">
 <link rel="stylesheet" href="vendor/css/glightbox.min.css">
 <link rel="stylesheet" href="vendor/css/sakura.min.css">
-<link rel="stylesheet" href="style.css?v=17">
-<link rel="stylesheet" href="tema-rustic.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="tema-rustic.css?v=18">
 </head>
 <body class="terkunci">
 <div id="progres" aria-hidden="true"></div>
@@ -231,8 +231,8 @@
     <!-- PENUTUP -->
     <section class="bagian penutup">
       <div class="foto-penutup" style="background-image:url('assets/img/penutup.jpg')"></div>
-      <span class="sprig rk-tutup-ki" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" data-slot="kuning" alt="" loading="lazy" decoding="async"></span></span>
-      <span class="sprig rk-tutup-ka" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" data-slot="merah" alt="" loading="lazy" decoding="async"></span></span>
+      <span class="sprig rk-tutup-ki" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" data-slot="tutup-kiri" alt="" loading="lazy" decoding="async"></span></span>
+      <span class="sprig rk-tutup-ka" aria-hidden="true"><span class="sprig-gerak"><img class="sprig-img" data-slot="tutup-kanan" alt="" loading="lazy" decoding="async"></span></span>
       <div id="hujanPenutup" class="hujan" aria-hidden="true"></div>
       <div class="penutup-isi">
         <p data-anim>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
@@ -254,8 +254,8 @@
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg>
 </button>
 
-<script src="data.js?v=17"></script>
-<script src="ikon.js?v=17"></script>
+<script src="data.js?v=18"></script>
+<script src="ikon.js?v=18"></script>
 <script src="vendor/js/gsap.min.js"></script>
 <script src="vendor/js/ScrollTrigger.min.js"></script>
 <script src="vendor/js/SplitText.min.js"></script>
@@ -264,7 +264,7 @@
 <script src="vendor/js/sakura.min.js"></script>
 <script src="vendor/js/swiper-bundle.min.js"></script>
 <script src="vendor/js/glightbox.min.js"></script>
-<script src="script.js?v=17"></script>
-<script src="anim.js?v=17"></script>
+<script src="script.js?v=18"></script>
+<script src="anim.js?v=18"></script>
 </body>
 </html>

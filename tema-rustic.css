@@ -100,7 +100,7 @@ html[data-tema="terang"] .tamu p{color:var(--redup-hangat)} html[data-tema="tera
 html[data-tema="terang"] .tamu{border-color:rgba(90,26,36,.3)}
 html[data-tema="terang"] #cover .monogram text,html[data-tema="terang"] #cover .monogram .mono-ekor{fill:var(--burgundy);stroke:var(--burgundy)}
 html[data-tema="terang"] #cover .monogram .mono-ekor{fill:none}
-.ajak-musik{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font:700 12px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85;transition:opacity .5s}
+.ajak-musik{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px 0 0;font:700 12px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85;transition:opacity .5s}
 .ajak-musik.hilang{opacity:0;pointer-events:none}
 .ajak-musik svg{animation:angguk 1.6s ease-in-out infinite}
 @keyframes angguk{50%{transform:translateY(-3px) rotate(-8deg)}}
@@ -331,7 +331,7 @@ html[data-bunga="pilihan"] .profil .rk-profil{width:62%;right:-10%;bottom:-4%}
 html[data-bunga="pilihan"] #profilPria .rk-profil{width:36%;left:-10%;right:auto;bottom:-6%}
 html[data-bunga="pilihan"] .kartu .rk-kartu{width:112px;top:-30px;right:-24px}
 html[data-bunga="pilihan"] .ayat .lili-ayat{width:clamp(190px,52vw,280px);right:-36px;bottom:-24px}
-html[data-bunga="pilihan"] .penutup .rk-tutup-ki{width:clamp(130px,36vw,200px);left:-30px;top:-20px;transform:rotate(160deg) scaleX(-1)}
-html[data-bunga="pilihan"] .penutup .rk-tutup-ka{width:clamp(180px,50vw,280px);right:-40px;top:-14px;transform:scaleX(-1)}
+html[data-bunga="pilihan"] .penutup .rk-tutup-ki{width:clamp(110px,30vw,170px);left:-18px;top:-6px;transform:rotate(-8deg)}
+html[data-bunga="pilihan"] .penutup .rk-tutup-ka{width:clamp(140px,38vw,220px);right:-20px;top:4px;transform:rotate(6deg)}
 /* Amplop: satu buket (opsi 7) di kanan bawah */
-html[data-pembuka="rustic"] .ap-bunga{width:46%;top:auto;right:-8%;bottom:-8%;transform:rotate(-6deg)}
+html[data-pembuka="rustic"] .ap-bunga{width:23%;top:auto;right:-4%;bottom:-5%;transform:rotate(-6deg)}
