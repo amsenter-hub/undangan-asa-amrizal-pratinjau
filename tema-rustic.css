@@ -334,4 +334,4 @@ html[data-bunga="pilihan"] .ayat .lili-ayat{width:clamp(190px,52vw,280px);right:
 html[data-bunga="pilihan"] .penutup .rk-tutup-ki{width:clamp(110px,30vw,170px);left:-18px;top:-6px;transform:rotate(-8deg)}
 html[data-bunga="pilihan"] .penutup .rk-tutup-ka{width:clamp(140px,38vw,220px);right:-20px;top:4px;transform:rotate(6deg)}
 /* Amplop: satu buket (opsi 7) di kanan bawah */
-html[data-pembuka="rustic"] .ap-bunga{width:23%;top:auto;right:-4%;bottom:-5%;transform:rotate(-6deg)}
+html[data-pembuka="rustic"] .ap-bunga{width:30%;top:auto;right:-6%;bottom:-7%;transform:rotate(-6deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
