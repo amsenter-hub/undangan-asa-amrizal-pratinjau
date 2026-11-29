@@ -85,7 +85,7 @@ window.UNDANGAN = {
   kreditLagu: "Lagu: New Day (acoustic ukulele) · A Thousand Years – Christina Perri",
 
   // RSVP: isi dengan URL Web App Google Apps Script (berakhiran /exec).
-  RSVP_ENDPOINT: "https://script.google.com/macros/s/AKfycbwsBxz1tBAagGrIjHohsgM0mZRkx_gwDPRLuOF4orzjshIqPj50fEmB_MNQrN5U-KML/exec",
+  RSVP_ENDPOINT: "", // PRATINJAU: RSVP dimatikan agar isian uji tidak masuk ke Google Sheet
   whatsappRSVP: "",
   maksTamu: 2,
   batasRSVP: "2026-12-31T23:59:59+07:00"

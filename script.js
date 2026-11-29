@@ -15,7 +15,7 @@
   // Pemilih versi untuk membandingkan desain (hanya dengan ?pilih=1, tidak terlihat oleh tamu)
   {
     const q = new URLSearchParams(location.search);
-    if (q.get("pilih") === "1") {
+    if (q.get("pilih") !== "0") { // PRATINJAU: pemilih versi selalu tampil
       const h = document.documentElement, link = (k, v, teks) => {
         const u = new URLSearchParams(q); u.set(k, v);
         const aktif = (h.getAttribute("data-" + k) || "") === v;
