@@ -102,12 +102,13 @@ window.UNDANGAN_NGUNDUH = {
   tempatSingkat: "Sumberrejo, Bojonegoro",
   labelTempat: "Sumuragung, Sumberrejo, Bojonegoro",
   jenisAcara: "Ngunduh mantu",
-  tanggalUtama: "2027-01-05T00:00:00+07:00",
+  tanggalUtama: "2027-01-05T10:00:00+07:00",
   acara: [
     {
       nama: "Ngunduh Mantu",
-      mulai: "2027-01-05T00:00:00+07:00",
-      jamPasti: false, // ganti true dan isi jam mulai/selesai bila sudah pasti
+      mulai: "2027-01-05T10:00:00+07:00",
+      selesai: "2027-01-05T13:00:00+07:00",
+      jamPasti: true,
       zona: "WIB",
       tempat: "Jl. Pahlawan No. 193",
       alamat: "RT 04/RW 02, Sumuragung, Kec. Sumberrejo, Kabupaten Bojonegoro, Jawa Timur",
