@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4ECDC">
+<title>Kirim Undangan · Asa &amp; Amrizal</title>
+<style>
+  :root{--gading:#FBF8F2;--kertas:#F4ECDC;--tinta:#2B2219;--merah:#9E1B1F;--hutan:#2B3520;--garis:#DDD0B6;--redup:#6E5C49;--emas:#E3C47C;--ok:#3E6B2E}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--kertas);color:var(--tinta);font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+  .isi{max-width:760px;margin:0 auto;padding:18px 14px 90px}
+  h1{margin:0;font:600 22px/1.2 Georgia,"Times New Roman",serif;color:var(--hutan)}
+  .sub{margin:2px 0 16px;color:var(--redup);font-size:14px}
+  .kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px;margin-bottom:12px}
+  label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+  input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--garis);border-radius:10px;background:var(--gading);color:var(--tinta)}
+  textarea{min-height:110px;resize:vertical}
+  button,.tb{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px inherit;font-family:inherit;min-height:42px;padding:8px 14px;border:0;border-radius:999px;background:var(--hutan);color:#fff;cursor:pointer;text-decoration:none}
+  button.garis,.tb.garis{background:transparent;border:1.5px solid var(--hutan);color:var(--hutan)}
+  button.merah{background:var(--merah)}
+  .tb.wa{background:#1FA855;color:#fff}
+  button:disabled{opacity:.5;cursor:default}
+  .redup{color:var(--redup);font-size:13px}
+  .galat{color:var(--merah);font-weight:600;font-size:14px;margin:8px 0 0}
+  .baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .atas{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .tab{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+  .tab button{background:#fff;color:var(--hutan);border:1.5px solid var(--hutan);min-height:38px}
+  .tab button[aria-pressed="true"]{background:var(--hutan);color:#fff}
+  .ringkas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .ringkas div{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:10px 12px;font-size:14px}
+  .ringkas b{display:block;font:600 20px Georgia,serif;color:var(--hutan)}
+  .tamu{display:grid;gap:8px}
+  .tamu .nama{font-weight:700;font-size:17px;word-break:break-word}
+  .tag{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#EFE6D2;color:var(--redup);vertical-align:middle}
+  .tag.teman{background:#FCE8C8;color:#8A5A12}
+  .status{font-size:13px;color:var(--redup)}
+  .status.ok{color:var(--ok);font-weight:700}
+  .tamu.terkirim{background:#F3F8EE;border-color:#BFD6B0}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--hutan);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:9;max-width:90vw}
+  .toast.err{background:var(--merah)}
+  details summary{cursor:pointer;font-weight:700;color:var(--hutan);min-height:30px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="isi">
+  <h1>Kirim Undangan</h1>
+  <p class="sub">Asa &amp; Amrizal · daftar tamu bersama, tanda "sudah dikirim" terlihat oleh semua pengirim.</p>
+
+  <section id="masuk" class="kartu">
+    <label for="fPin">PIN</label>
+    <input id="fPin" type="password" autocomplete="current-password" placeholder="PIN dari Amrizal">
+    <label for="fOleh">Nama Anda (pengirim)</label>
+    <input id="fOleh" placeholder="mis. Asa atau Amrizal" maxlength="30">
+    <div id="blokEndpoint" hidden>
+      <label for="fEndpoint">Alamat Apps Script (berakhiran /exec)</label>
+      <input id="fEndpoint" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <label class="baris" style="font-weight:400;margin-top:12px"><input id="fIngat" type="checkbox" checked style="width:auto"> Ingat di perangkat ini</label>
+    <p id="galatMasuk" class="galat" hidden></p>
+    <div class="baris" style="margin-top:12px"><button id="bMasuk">Masuk</button></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="atas">
+      <span class="redup">Masuk sebagai <b id="tOleh"></b></span>
+      <button class="garis" id="bKeluar" style="min-height:34px;padding:4px 12px">Keluar</button>
+    </div>
+    <div class="tab" id="tabAcara" role="group" aria-label="Acara">
+      <button data-a="semua" aria-pressed="true">Semua</button>
+      <button data-a="pernikahan" aria-pressed="false">Pernikahan</button>
+      <button data-a="ngunduh" aria-pressed="false">Ngunduh Mantu</button>
+    </div>
+    <div class="ringkas" id="ringkas"></div>
+
+    <details class="kartu" id="blokTambah">
+      <summary>+ Tambah tamu</summary>
+      <label for="fDaftar">Satu tamu per baris: Nama, NomorWA, Versi</label>
+      <textarea id="fDaftar" placeholder="Bapak Budi Santoso, 081234567890, formal&#10;Dimas &amp; Partner, , teman"></textarea>
+      <p class="redup">NomorWA dan Versi boleh kosong. Versi: <b>formal</b> (bawaan) atau <b>teman</b>. Nama yang sama untuk acara yang sama dilewati.</p>
+      <label for="fAcaraTambah">Untuk acara</label>
+      <select id="fAcaraTambah"><option value="pernikahan">Pernikahan (Kediri)</option><option value="ngunduh">Ngunduh Mantu (Bojonegoro)</option></select>
+      <div class="baris" style="margin-top:12px"><button id="bTambah">Tambahkan</button></div>
+    </details>
+
+    <div class="baris" style="margin-bottom:10px">
+      <select id="fStatus" style="flex:1;min-width:140px"><option value="belum">Belum dikirim</option><option value="sudah">Sudah dikirim</option><option value="semua">Semua</option></select>
+      <input id="fCari" placeholder="Cari nama…" style="flex:2;min-width:150px">
+    </div>
+    <div class="tamu" id="daftar"></div>
+    <p class="redup" id="kosong" hidden>Tidak ada tamu yang cocok.</p>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="../data.js"></script>
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const D = window.UNDANGAN || {};
+  // Alamat situs ini (admin/ berada satu tingkat di bawah situs), jadi link tamu otomatis mengikuti hosting yang dipakai
+  const BASE = new URL("../", location.href).href;
+  const BASE_ACARA = { pernikahan: BASE, ngunduh: BASE + "ngunduh/" };
+  const NAMA_ACARA = { pernikahan: "Pernikahan", ngunduh: "Ngunduh Mantu" };
+
+  const T = {
+    pernikahan: {
+      formal: `Assalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i *{nama}*
+
+Tanpa mengurangi rasa hormat, dengan memohon rahmat dan rida Allah SWT, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami:
+
+*Asa Nursiwi Widodo & Rizki Amrizal*
+
+Ahad, 3 Januari 2027
+Akad Nikah: 09.00 – 10.00 WIB
+Resepsi: 11.00 – 14.00 WIB
+Godhong Resto, Bukit Daun Hotel & Resort, Kediri
+
+Lokasi, cerita kami, dan konfirmasi kehadiran dapat dibuka melalui tautan berikut:
+{link}
+
+Mohon konfirmasi kehadiran paling lambat 31 Desember 2026.
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kami yang berbahagia,
+Asa & Amrizal
+#AMazingdayswithASA`,
+      teman: `Assalamu'alaikum, *{nama}*!
+
+Dengan penuh rasa syukur, kami ingin mengabarkan bahwa kami akan menikah, dan kami ingin sekali kamu ikut hadir di hari bahagia kami.
+
+*Asa & Amrizal*
+Ahad, 3 Januari 2027
+Akad 09.00 WIB · Resepsi 11.00 – 14.00 WIB
+Godhong Resto, Bukit Daun Hotel & Resort, Kediri
+
+Undangan lengkap, lokasi, dan RSVP ada di sini:
+{link}
+
+Konfirmasi kehadiranmu paling lambat 31 Desember 2026, ya. Doa dan kehadiranmu berarti banyak buat kami.
+
+Sampai jumpa di Kediri!
+Asa & Amrizal
+#AMazingdayswithASA`
+    },
+    ngunduh: {
+      formal: `Assalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i *{nama}*
+
+Tanpa mengurangi rasa hormat, dengan memohon rahmat dan rida Allah SWT, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara ngunduh mantu:
+
+*Asa Nursiwi Widodo & Rizki Amrizal*
+
+Selasa, 5 Januari 2027
+Pukul 10.00 – 13.00 WIB
+Jl. Pahlawan No. 193, RT 04/RW 02, Sumuragung, Kec. Sumberrejo, Kabupaten Bojonegoro
+
+Lokasi, cerita kami, dan konfirmasi kehadiran dapat dibuka melalui tautan berikut:
+{link}
+
+Mohon konfirmasi kehadiran paling lambat 31 Desember 2026.
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kami yang berbahagia,
+Asa & Amrizal
+#AMazingdayswithASA`,
+      teman: `Assalamu'alaikum, *{nama}*!
+
+Dengan penuh rasa syukur, kami ingin mengundangmu ke acara ngunduh mantu kami. Kami ingin sekali kamu ikut hadir dan berbagi bahagia bersama kami.
+
+*Asa & Amrizal*
+Selasa, 5 Januari 2027
+Pukul 10.00 – 13.00 WIB
+Jl. Pahlawan No. 193, Sumuragung, Sumberrejo, Bojonegoro
+
+Undangan lengkap, lokasi, dan RSVP ada di sini:
+{link}
+
+Konfirmasi kehadiranmu paling lambat 31 Desember 2026, ya. Doa dan kehadiranmu berarti banyak buat kami.
+
+Sampai jumpa di Bojonegoro!
+Asa & Amrizal
+#AMazingdayswithASA`
+    }
+  };
+
+  const simpan = (k, v) => { try { localStorage.setItem("adm-" + k, v); } catch (e) {} };
+  const baca = (k) => { try { return localStorage.getItem("adm-" + k) || ""; } catch (e) { return ""; } };
+  const hapusSimpan = (k) => { try { localStorage.removeItem("adm-" + k); } catch (e) {} };
+
+  let ENDPOINT = D.RSVP_ENDPOINT || baca("endpoint");
+  let PIN = "", OLEH = "", tamu = [], acara = "semua";
+
+  const pesanGalat = { salah: "PIN salah.", terkunci: "Terlalu banyak percobaan salah. Coba lagi 10 menit lagi.", "belum-diatur": "PIN belum diatur di Apps Script (properti PIN_ADMIN).", "aksi-tidak-dikenal": "Apps Script belum diperbarui. Deploy ulang Code.gs terbaru." };
+
+  async function api(aksi, data = {}) {
+    if (!ENDPOINT) throw new Error("Alamat Apps Script belum diisi.");
+    let r;
+    try { r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi, pin: PIN, ...data }) }); }
+    catch (e) { throw new Error("Tidak bisa terhubung. Periksa internet Anda."); }
+    let j; try { j = await r.json(); } catch (e) { throw new Error("Apps Script belum diperbarui atau belum di-deploy ulang."); }
+    if (!j.ok) throw new Error(pesanGalat[j.pesan] || j.pesan || "Gagal.");
+    if (j.tamu) tamu = j.tamu;
+    return j;
+  }
+
+  let tt;
+  const kabar = (t, err) => { const e = $("#toast"); e.textContent = t; e.className = "toast" + (err ? " err" : ""); e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; }, err ? 4000 : 2200); };
+
+  const nomorWA = (n) => { let d = String(n || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "62" + d.slice(1); if (d.startsWith("8")) d = "62" + d; return d; };
+  const linkTamu = (t) => BASE_ACARA[t.acara] + "?to=" + encodeURIComponent(t.nama).replace(/%20/g, "+");
+  const pesanTamu = (t) => T[t.acara][t.versi].replaceAll("{nama}", t.nama).replaceAll("{link}", linkTamu(t));
+  const waktu = (iso) => new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+  async function salin(teks) {
+    try { await navigator.clipboard.writeText(teks); } catch (e) { const t = document.createElement("textarea"); t.value = teks; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    kabar("Tersalin");
+  }
+
+  function gambar() {
+    const lihat = tamu.filter((t) => acara === "semua" || t.acara === acara);
+    // ringkasan
+    const r = $("#ringkas"); r.textContent = "";
+    const k = (judul, a, b) => { const d = document.createElement("div"); d.append(judul); const bb = document.createElement("b"); bb.textContent = a + " / " + b; d.append(bb); r.append(d); };
+    k("Sudah dikirim", lihat.filter((t) => t.dikirim).length, lihat.length);
+    k("Belum dikirim", lihat.filter((t) => !t.dikirim).length, lihat.length);
+    // daftar
+    const st = $("#fStatus").value, cari = $("#fCari").value.trim().toLowerCase();
+    const tampil = lihat.filter((t) => (st === "semua" || (st === "sudah") === !!t.dikirim) && (!cari || t.nama.toLowerCase().includes(cari)));
+    const box = $("#daftar"); box.textContent = "";
+    tampil.forEach((t) => {
+      const el = document.createElement("div"); el.className = "kartu tamu" + (t.dikirim ? " terkirim" : "");
+      const nama = document.createElement("div"); nama.className = "nama"; nama.textContent = t.nama;
+      if (acara === "semua") { const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = NAMA_ACARA[t.acara]; nama.append(tg); }
+      if (t.versi === "teman") { const tg = document.createElement("span"); tg.className = "tag teman"; tg.textContent = "teman"; nama.append(tg); }
+      const stt = document.createElement("div"); stt.className = "status" + (t.dikirim ? " ok" : "");
+      stt.textContent = t.dikirim ? "✓ Dikirim oleh " + (t.oleh || "—") + " · " + waktu(t.dikirim) : (t.wa ? "Belum dikirim · WA " + t.wa : "Belum dikirim · nomor WA kosong (pilih kontak di WhatsApp)");
+      const aksi = document.createElement("div"); aksi.className = "baris";
+      const wa = document.createElement("a"); wa.className = "tb wa"; wa.target = "_blank"; wa.rel = "noopener";
+      wa.textContent = t.dikirim ? "Kirim ulang" : "Kirim WA";
+      wa.href = (t.wa ? "https://wa.me/" + nomorWA(t.wa) : "https://wa.me/") + "?text=" + encodeURIComponent(pesanTamu(t));
+      wa.addEventListener("click", () => { if (!t.dikirim) tandai(t, false); });
+      const bSalin = document.createElement("button"); bSalin.className = "garis"; bSalin.textContent = "Salin pesan"; bSalin.onclick = () => salin(pesanTamu(t));
+      const bLink = document.createElement("button"); bLink.className = "garis"; bLink.textContent = "Salin link"; bLink.onclick = () => salin(linkTamu(t));
+      aksi.append(wa, bSalin, bLink);
+      const lain = document.createElement("div"); lain.className = "baris";
+      const mk = (teks, fn, cls) => { const b = document.createElement("button"); b.className = "garis " + (cls || ""); b.style.minHeight = "34px"; b.style.fontSize = "13px"; b.textContent = teks; b.onclick = fn; return b; };
+      if (t.dikirim) lain.append(mk("Batal tandai", () => tandai(t, true)));
+      else lain.append(mk("Tandai sudah dikirim", () => tandai(t, false)));
+      lain.append(mk("Ubah", () => ubah(t)), mk("Hapus", () => hapus(t)));
+      el.append(nama, stt, aksi, lain);
+      box.append(el);
+    });
+    $("#kosong").hidden = tampil.length > 0;
+  }
+
+  async function tandai(t, batal) {
+    try { await api("tamu-tandai", { id: t.id, oleh: OLEH, batal: !!batal }); gambar(); kabar(batal ? "Tanda dibatalkan" : "Ditandai sudah dikirim"); }
+    catch (e) { kabar(e.message, true); }
+  }
+  async function ubah(t) {
+    const wa = prompt("Nomor WA untuk " + t.nama + " (kosongkan bila tidak ada):", t.wa);
+    if (wa === null) return;
+    const versi = prompt("Versi pesan: formal atau teman", t.versi);
+    if (versi === null) return;
+    try { await api("tamu-ubah", { id: t.id, nama: t.nama, wa, versi: /^teman/i.test(versi) ? "teman" : "formal", acara: t.acara }); gambar(); kabar("Tersimpan"); }
+    catch (e) { kabar(e.message, true); }
+  }
+  async function hapus(t) {
+    if (!confirm("Hapus " + t.nama + " dari daftar?")) return;
+    try { await api("tamu-hapus", { id: t.id }); gambar(); kabar("Dihapus"); } catch (e) { kabar(e.message, true); }
+  }
+
+  $("#bTambah").addEventListener("click", async () => {
+    const pecah = (b) => { const out = []; let cur = "", q = false; for (const ch of b) { if (ch === '"') q = !q; else if (ch === "," && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map((s) => s.trim()); };
+    const ac = $("#fAcaraTambah").value;
+    const baru = $("#fDaftar").value.split(/\r?\n/).map(pecah).filter((k) => k[0]).map(([nama, wa, versi]) => ({ nama, wa, versi: /^teman/i.test(versi || "") ? "teman" : "formal", acara: ac }));
+    if (!baru.length) { kabar("Isi daftar tamu dulu.", true); return; }
+    $("#bTambah").disabled = true;
+    try { const j = await api("tamu-tambah", { tamu: baru }); $("#fDaftar").value = ""; gambar(); kabar(j.tambah + " tamu ditambahkan" + (j.lewati ? ", " + j.lewati + " dilewati (sudah ada)" : "")); }
+    catch (e) { kabar(e.message, true); }
+    $("#bTambah").disabled = false;
+  });
+
+  document.querySelectorAll("#tabAcara button").forEach((b) => b.addEventListener("click", () => {
+    acara = b.dataset.a;
+    document.querySelectorAll("#tabAcara button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    if (acara !== "semua") $("#fAcaraTambah").value = acara;
+    gambar();
+  }));
+  $("#fStatus").addEventListener("change", gambar);
+  $("#fCari").addEventListener("input", gambar);
+
+  async function masuk() {
+    const g = $("#galatMasuk"); g.hidden = true;
+    PIN = $("#fPin").value.trim(); OLEH = $("#fOleh").value.trim();
+    if ($("#blokEndpoint").hidden === false) ENDPOINT = $("#fEndpoint").value.trim();
+    if (!PIN || !OLEH) { g.hidden = false; g.textContent = "Isi PIN dan nama Anda."; return; }
+    $("#bMasuk").disabled = true;
+    try {
+      await api("tamu-baca");
+      if ($("#fIngat").checked) { simpan("pin", PIN); simpan("oleh", OLEH); if (!D.RSVP_ENDPOINT) simpan("endpoint", ENDPOINT); }
+      else { hapusSimpan("pin"); simpan("oleh", OLEH); }
+      $("#masuk").hidden = true; $("#app").hidden = false; $("#tOleh").textContent = OLEH; gambar();
+    } catch (e) { g.hidden = false; g.textContent = e.message; }
+    $("#bMasuk").disabled = false;
+  }
+  $("#bMasuk").addEventListener("click", masuk);
+  ["#fPin", "#fOleh"].forEach((s) => $(s).addEventListener("keydown", (e) => { if (e.key === "Enter") masuk(); }));
+  $("#bKeluar").addEventListener("click", () => { hapusSimpan("pin"); PIN = ""; tamu = []; $("#app").hidden = true; $("#masuk").hidden = false; $("#fPin").value = ""; });
+
+  // Awal: isi dari ingatan perangkat; masuk otomatis bila PIN tersimpan
+  $("#fOleh").value = baca("oleh"); $("#fPin").value = baca("pin");
+  if (!ENDPOINT || !D.RSVP_ENDPOINT) { $("#blokEndpoint").hidden = !!D.RSVP_ENDPOINT; $("#fEndpoint").value = ENDPOINT; }
+  if ($("#fPin").value && $("#fOleh").value && ENDPOINT) masuk();
+}
+</script>
+</body>
+</html>
