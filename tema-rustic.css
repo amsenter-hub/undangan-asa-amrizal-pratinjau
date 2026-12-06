@@ -340,3 +340,7 @@ html[data-pembuka="rustic"] .ap-bunga{width:30%;top:auto;right:-6%;bottom:-7%;tr
 html[data-tema="terang"][data-pembuka="rustic"] #amplopPembuka{background:var(--kertas-tekstur)}
 html[data-tema="terang"] .ap-ajak{color:var(--hutan)}
 html[data-acara="ngunduh"] .kartu .rk-kartu{width:88px;top:-40px;right:-26px}
+
+/* Catatan kecil di kartu acara, mis. Akad: (hanya untuk keluarga) */
+.acara .catatan{margin:-6px 0 6px;font:italic 500 16px "Cormorant Garamond",serif;color:var(--redup-hangat)}
+html[data-tema="gelap"] .acara .kartu .catatan{color:var(--redup-hangat)}

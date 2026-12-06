@@ -31,6 +31,7 @@ window.UNDANGAN = {
   acara: [
     {
       nama: "Akad Nikah",
+      catatan: "hanya untuk keluarga", // tampil di bawah judul kartu Akad
       mulai: "2027-01-03T09:00:00+07:00",
       selesai: "2027-01-03T10:00:00+07:00",
       jamPasti: true,

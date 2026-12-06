@@ -114,14 +114,15 @@
   });
   const teksJam = (a) => {
     if (a.jamPasti === false) return "Jam akan dikonfirmasi";
-    if (a.labelSesi) return esc(a.labelSesi) + " · " + rentang(a.mulai, a.selesai, a.zona);
-    if (Array.isArray(a.sesi)) return a.sesi.map((p) => esc(p.nama) + ": " + rentang(p.mulai, p.selesai, a.zona)).join("<br>");
+    // Tamu hanya melihat jam sesinya (tanpa tulisan "Sesi"); link tanpa sesi menampilkan rentang penuh
+    if (a.labelSesi) return rentang(a.mulai, a.selesai, a.zona);
     return rentang(a.mulai, a.selesai, a.zona);
   };
   $("#daftarAcara").innerHTML = acaraTampil.map((a, i) => `
     <article class="kartu" data-anim>
       <span class="ikon ikon-kecil">${ikon(a.ikon || (i ? "resepsi" : "akad"))}</span>
       <h3>${esc(a.nama)}</h3>
+      ${a.catatan ? `<p class="catatan">(${esc(a.catatan)})</p>` : ""}
       <p class="hari">${esc(fmtTanggal(a.mulai, a.zona, { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</p>
       ${window.IKON ? IKON.sprig(i ? "merah" : "kuning", "rk-kartu") : ""}
       <p class="jam">${teksJam(a)}</p>
