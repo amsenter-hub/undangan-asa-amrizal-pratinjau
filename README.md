@@ -43,14 +43,14 @@ git init
 git add .
 git commit -m "Undangan Asa & Amrizal"
 git branch -M main
-git remote add origin https://github.com/amsenter-hub/undangan-asa-amrizal.git
+git remote add origin https://github.com/amazingdaywithasa/amazingdaywithasa.github.io.git
 git push -u origin main
 ```
 
 ## Langkah 5. Aktifkan GitHub Pages
 
 Repo > **Settings** > **Pages** > Source: **Deploy from a branch** > Branch: **main**, folder **/(root)** > **Save**.
-Setelah 1–2 menit, undangan bisa dibuka di `https://amsenter-hub.github.io/undangan-asa-amrizal/`
+Setelah 1–2 menit, undangan bisa dibuka di `https://amazingdaywithasa.github.io/`
 
 ## Langkah 6. RSVP dan ucapan ke Google Sheets
 
@@ -68,7 +68,7 @@ Bila belum sempat, isi `whatsappRSVP` di data.js, maka RSVP dikirim lewat WhatsA
 Tambahkan `?to=` dan nama tamu, spasi diganti `+`:
 
 ```
-https://amsenter-hub.github.io/undangan-asa-amrizal/?to=Bapak+Budi+Santoso
+https://amazingdaywithasa.github.io/?to=Bapak+Budi+Santoso
 ```
 
 ## Mengubah foto
