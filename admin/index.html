@@ -7,54 +7,62 @@
 <meta name="theme-color" content="#F4ECDC">
 <title>Kirim Undangan · Asa &amp; Amrizal</title>
 <style>
-  :root{--gading:#FBF8F2;--kertas:#F4ECDC;--tinta:#2B2219;--merah:#9E1B1F;--hutan:#2B3520;--garis:#DDD0B6;--redup:#6E5C49;--emas:#E3C47C;--ok:#3E6B2E}
+  :root{--gading:#FBF8F2;--kertas:#F4ECDC;--tinta:#2B2219;--merah:#9E1B1F;--hutan:#2B3520;--garis:#DDD0B6;--redup:#6E5C49;--ok:#3E6B2E;--okbg:#EEF5E8}
   *{box-sizing:border-box}
   body{margin:0;background:var(--kertas);color:var(--tinta);font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
-  .isi{max-width:760px;margin:0 auto;padding:18px 14px 90px}
+  .isi{max-width:820px;margin:0 auto;padding:18px 14px 90px}
   h1{margin:0;font:600 22px/1.2 Georgia,"Times New Roman",serif;color:var(--hutan)}
+  h2{margin:0 0 8px;font:600 17px Georgia,serif;color:var(--hutan)}
   .sub{margin:2px 0 16px;color:var(--redup);font-size:14px}
   .kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px;margin-bottom:12px}
   label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
-  input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--garis);border-radius:10px;background:var(--gading);color:var(--tinta)}
+  input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--garis);border-radius:10px;background:var(--gading);color:var(--tinta)}
   textarea{min-height:110px;resize:vertical}
-  button,.tb{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px inherit;font-family:inherit;min-height:42px;padding:8px 14px;border:0;border-radius:999px;background:var(--hutan);color:#fff;cursor:pointer;text-decoration:none}
+  button,.tb{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px inherit;font-family:inherit;min-height:40px;padding:7px 14px;border:0;border-radius:999px;background:var(--hutan);color:#fff;cursor:pointer;text-decoration:none}
   button.garis,.tb.garis{background:transparent;border:1.5px solid var(--hutan);color:var(--hutan)}
-  button.merah{background:var(--merah)}
+  button.kecil,.tb.kecil{min-height:32px;padding:3px 11px;font-size:13px}
   .tb.wa{background:#1FA855;color:#fff}
   button:disabled{opacity:.5;cursor:default}
   .redup{color:var(--redup);font-size:13px}
   .galat{color:var(--merah);font-weight:600;font-size:14px;margin:8px 0 0}
   .baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .atas{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-  .tab{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
-  .tab button{background:#fff;color:var(--hutan);border:1.5px solid var(--hutan);min-height:38px}
-  .tab button[aria-pressed="true"]{background:var(--hutan);color:#fff}
-  .ringkas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-  .ringkas div{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:10px 12px;font-size:14px}
-  .ringkas b{display:block;font:600 20px Georgia,serif;color:var(--hutan)}
-  .tamu{display:grid;gap:8px}
+  .pilih{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+  .pilih button{background:#fff;color:var(--hutan);border:1.5px solid var(--hutan);min-height:34px;padding:3px 12px;font-size:13px}
+  .pilih button[aria-pressed="true"]{background:var(--hutan);color:#fff}
+  .lbl{font-size:12px;font-weight:700;color:var(--redup);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+  table.rekap{width:100%;border-collapse:collapse;font-size:14px}
+  table.rekap th,table.rekap td{padding:7px 6px;border-bottom:1px solid var(--garis);text-align:left}
+  table.rekap th{color:var(--redup);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  table.rekap td b{color:var(--hutan)}
+  table.rekap tr.total td{font-weight:700;border-bottom:0}
   .tamu .nama{font-weight:700;font-size:17px;word-break:break-word}
   .tag{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#EFE6D2;color:var(--redup);vertical-align:middle}
   .tag.teman{background:#FCE8C8;color:#8A5A12}
-  .status{font-size:13px;color:var(--redup)}
-  .status.ok{color:var(--ok);font-weight:700}
-  .tamu.terkirim{background:#F3F8EE;border-color:#BFD6B0}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--hutan);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:9;max-width:90vw}
+  .ev{margin-top:10px;padding:10px;border:1px solid var(--garis);border-radius:12px;background:var(--gading)}
+  .ev.ok{background:var(--okbg);border-color:#BFD6B0}
+  .ev .judul{font-weight:700;font-size:14px;color:var(--hutan)}
+  .ev .st{font-size:13px;color:var(--redup);margin:2px 0 8px}
+  .ev.ok .st{color:var(--ok);font-weight:700}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--hutan);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:9;max-width:90vw;text-align:center}
   .toast.err{background:var(--merah)}
   details summary{cursor:pointer;font-weight:700;color:var(--hutan);min-height:30px}
+  dialog{border:1px solid var(--garis);border-radius:14px;padding:16px;max-width:420px;width:92vw;background:#fff;color:var(--tinta)}
+  dialog::backdrop{background:rgba(43,34,25,.4)}
+  .dua{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="isi">
   <h1>Kirim Undangan</h1>
-  <p class="sub">Asa &amp; Amrizal · daftar tamu bersama, tanda "sudah dikirim" terlihat oleh semua pengirim.</p>
+  <p class="sub">Asa &amp; Amrizal · daftar tamu bersama untuk Pernikahan (Kediri) dan Ngunduh Mantu (Bojonegoro).</p>
 
   <section id="masuk" class="kartu">
+    <label for="fAkun">Masuk sebagai</label>
+    <select id="fAkun"><option>Amrizal</option><option>Asa</option></select>
     <label for="fPin">PIN</label>
-    <input id="fPin" type="password" autocomplete="current-password" placeholder="PIN dari Amrizal">
-    <label for="fOleh">Nama Anda (pengirim)</label>
-    <input id="fOleh" placeholder="mis. Asa atau Amrizal" maxlength="30">
+    <input id="fPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="6 angka">
     <div id="blokEndpoint" hidden>
       <label for="fEndpoint">Alamat Apps Script (berakhiran /exec)</label>
       <input id="fEndpoint" placeholder="https://script.google.com/macros/s/.../exec">
@@ -66,34 +74,64 @@
 
   <section id="app" hidden>
     <div class="atas">
-      <span class="redup">Masuk sebagai <b id="tOleh"></b></span>
-      <button class="garis" id="bKeluar" style="min-height:34px;padding:4px 12px">Keluar</button>
+      <span class="redup">Masuk sebagai <b id="tAkun"></b></span>
+      <button class="garis kecil" id="bKeluar">Keluar</button>
     </div>
-    <div class="tab" id="tabAcara" role="group" aria-label="Acara">
-      <button data-a="semua" aria-pressed="true">Semua</button>
-      <button data-a="pernikahan" aria-pressed="false">Pernikahan</button>
-      <button data-a="ngunduh" aria-pressed="false">Ngunduh Mantu</button>
+
+    <div class="kartu">
+      <h2>Rekap</h2>
+      <div style="overflow-x:auto"><table class="rekap" id="rekap"></table></div>
+      <p class="redup" id="rekapOleh" style="margin:8px 0 0"></p>
+      <div class="baris" style="margin-top:12px">
+        <button class="garis kecil" id="bXlsx">Unduh Excel</button>
+        <button class="garis kecil" id="bCsv">Unduh CSV</button>
+        <label class="tb garis kecil" style="margin:0">Impor CSV / Excel<input type="file" id="fImpor" accept=".csv,.txt,.xlsx,.xls" hidden></label>
+      </div>
+      <p class="redup" style="margin:6px 0 0">Kolom impor: Nama, NomorWA, Versi (formal/teman), Acara (Pernikahan/Ngunduh/Keduanya), Pemilik (Amrizal/Asa). Hanya Nama yang wajib.</p>
     </div>
-    <div class="ringkas" id="ringkas"></div>
 
     <details class="kartu" id="blokTambah">
       <summary>+ Tambah tamu</summary>
       <label for="fDaftar">Satu tamu per baris: Nama, NomorWA, Versi</label>
       <textarea id="fDaftar" placeholder="Bapak Budi Santoso, 081234567890, formal&#10;Dimas &amp; Partner, , teman"></textarea>
-      <p class="redup">NomorWA dan Versi boleh kosong. Versi: <b>formal</b> (bawaan) atau <b>teman</b>. Nama yang sama untuk acara yang sama dilewati.</p>
-      <label for="fAcaraTambah">Untuk acara</label>
-      <select id="fAcaraTambah"><option value="pernikahan">Pernikahan (Kediri)</option><option value="ngunduh">Ngunduh Mantu (Bojonegoro)</option></select>
+      <p class="redup">NomorWA dan Versi boleh kosong. Versi: <b>formal</b> (bawaan) atau <b>teman</b>. Nama yang sudah ada dilewati.</p>
+      <div class="dua">
+        <div><label for="fAcaraTambah">Diundang ke</label>
+          <select id="fAcaraTambah"><option value="keduanya">Kedua acara</option><option value="pernikahan">Pernikahan saja</option><option value="ngunduh">Ngunduh mantu saja</option></select></div>
+        <div><label for="fPemilikTambah">Tamu milik</label>
+          <select id="fPemilikTambah"><option>Amrizal</option><option>Asa</option></select></div>
+      </div>
       <div class="baris" style="margin-top:12px"><button id="bTambah">Tambahkan</button></div>
     </details>
 
-    <div class="baris" style="margin-bottom:10px">
-      <select id="fStatus" style="flex:1;min-width:140px"><option value="belum">Belum dikirim</option><option value="sudah">Sudah dikirim</option><option value="semua">Semua</option></select>
-      <input id="fCari" placeholder="Cari nama…" style="flex:2;min-width:150px">
+    <div class="kartu" style="padding:10px 14px">
+      <div class="lbl">Tamu milik</div>
+      <div class="pilih" id="pPemilik"><button data-v="semua" aria-pressed="true">Semua</button><button data-v="Amrizal" aria-pressed="false">Amrizal</button><button data-v="Asa" aria-pressed="false">Asa</button></div>
+      <div class="lbl">Acara</div>
+      <div class="pilih" id="pAcara"><button data-v="semua" aria-pressed="true">Semua</button><button data-v="pernikahan" aria-pressed="false">Pernikahan</button><button data-v="ngunduh" aria-pressed="false">Ngunduh Mantu</button></div>
+      <div class="baris" style="margin-top:6px">
+        <select id="fStatus" style="flex:1;min-width:140px"><option value="belum">Belum dikirim</option><option value="sudah">Sudah dikirim</option><option value="semua">Semua status</option></select>
+        <input id="fCari" placeholder="Cari nama…" style="flex:2;min-width:150px">
+      </div>
     </div>
-    <div class="tamu" id="daftar"></div>
+    <p class="redup" id="jumlahTampil" style="margin:0 0 8px"></p>
+    <div id="daftar"></div>
     <p class="redup" id="kosong" hidden>Tidak ada tamu yang cocok.</p>
   </section>
 </div>
+
+<dialog id="dlgUbah">
+  <h2>Ubah tamu</h2>
+  <label for="uNama">Nama</label><input id="uNama" maxlength="60">
+  <label for="uWa">Nomor WA</label><input id="uWa" inputmode="tel">
+  <div class="dua">
+    <div><label for="uVersi">Versi pesan</label><select id="uVersi"><option value="formal">Formal</option><option value="teman">Teman</option></select></div>
+    <div><label for="uPemilik">Tamu milik</label><select id="uPemilik"><option>Amrizal</option><option>Asa</option></select></div>
+  </div>
+  <label for="uAcara">Diundang ke</label>
+  <select id="uAcara"><option value="keduanya">Kedua acara</option><option value="pernikahan">Pernikahan saja</option><option value="ngunduh">Ngunduh mantu saja</option></select>
+  <div class="baris" style="margin-top:14px;justify-content:flex-end"><button class="garis" id="uBatal" type="button">Batal</button><button id="uSimpan" type="button">Simpan</button></div>
+</dialog>
 <div class="toast" id="toast" hidden></div>
 
 <script src="../data.js"></script>
@@ -101,10 +139,14 @@
 {
   const $ = (s) => document.querySelector(s);
   const D = window.UNDANGAN || {};
-  // Alamat situs ini (admin/ berada satu tingkat di bawah situs), jadi link tamu otomatis mengikuti hosting yang dipakai
+  const AKUN = ["Amrizal", "Asa"];
+  // Alamat situs (admin/ satu tingkat di bawahnya): link tamu otomatis mengikuti hosting yang dipakai
   const BASE = new URL("../", location.href).href;
-  const BASE_ACARA = { pernikahan: BASE, ngunduh: BASE + "ngunduh/" };
-  const NAMA_ACARA = { pernikahan: "Pernikahan", ngunduh: "Ngunduh Mantu" };
+  const ACARA = {
+    pernikahan: { nama: "Pernikahan", tempat: "Kediri", base: BASE },
+    ngunduh: { nama: "Ngunduh Mantu", tempat: "Bojonegoro", base: BASE + "ngunduh/" }
+  };
+  const NAMA_UNDANGAN = { keduanya: "Kedua acara", pernikahan: "Pernikahan", ngunduh: "Ngunduh" };
 
   const T = {
     pernikahan: {
@@ -200,17 +242,23 @@ Asa & Amrizal
 
   const simpan = (k, v) => { try { localStorage.setItem("adm-" + k, v); } catch (e) {} };
   const baca = (k) => { try { return localStorage.getItem("adm-" + k) || ""; } catch (e) { return ""; } };
-  const hapusSimpan = (k) => { try { localStorage.removeItem("adm-" + k); } catch (e) {} };
+  const lupakan = (k) => { try { localStorage.removeItem("adm-" + k); } catch (e) {} };
 
   let ENDPOINT = D.RSVP_ENDPOINT || baca("endpoint");
-  let PIN = "", OLEH = "", tamu = [], acara = "semua";
+  let AKUNKU = "", PIN = "", tamu = [];
+  const filter = { pemilik: "semua", acara: "semua" };
 
-  const pesanGalat = { salah: "PIN salah.", terkunci: "Terlalu banyak percobaan salah. Coba lagi 10 menit lagi.", "belum-diatur": "PIN belum diatur di Apps Script (properti PIN_ADMIN).", "aksi-tidak-dikenal": "Apps Script belum diperbarui. Deploy ulang Code.gs terbaru." };
+  const pesanGalat = {
+    salah: "PIN salah.", akun: "Akun tidak dikenal.",
+    terkunci: "Terlalu banyak percobaan salah. Coba lagi 10 menit lagi.",
+    "belum-diatur": "PIN akun ini belum dipasang di Apps Script.",
+    "aksi-tidak-dikenal": "Apps Script belum diperbarui. Tempel Code.gs terbaru lalu deploy ulang."
+  };
 
   async function api(aksi, data = {}) {
     if (!ENDPOINT) throw new Error("Alamat Apps Script belum diisi.");
     let r;
-    try { r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi, pin: PIN, ...data }) }); }
+    try { r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi, akun: AKUNKU, pin: PIN, ...data }) }); }
     catch (e) { throw new Error("Tidak bisa terhubung. Periksa internet Anda."); }
     let j; try { j = await r.json(); } catch (e) { throw new Error("Apps Script belum diperbarui atau belum di-deploy ulang."); }
     if (!j.ok) throw new Error(pesanGalat[j.pesan] || j.pesan || "Gagal.");
@@ -219,65 +267,90 @@ Asa & Amrizal
   }
 
   let tt;
-  const kabar = (t, err) => { const e = $("#toast"); e.textContent = t; e.className = "toast" + (err ? " err" : ""); e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; }, err ? 4000 : 2200); };
+  const kabar = (t, err) => { const e = $("#toast"); e.textContent = t; e.className = "toast" + (err ? " err" : ""); e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; }, err ? 4500 : 2200); };
+  const el = (tag, cls, teks) => { const e = document.createElement(tag); if (cls) e.className = cls; if (teks != null) e.textContent = teks; return e; };
 
   const nomorWA = (n) => { let d = String(n || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "62" + d.slice(1); if (d.startsWith("8")) d = "62" + d; return d; };
-  const linkTamu = (t) => BASE_ACARA[t.acara] + "?to=" + encodeURIComponent(t.nama).replace(/%20/g, "+");
-  const pesanTamu = (t) => T[t.acara][t.versi].replaceAll("{nama}", t.nama).replaceAll("{link}", linkTamu(t));
-  const waktu = (iso) => new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const diundang = (t) => t.acara === "keduanya" ? ["pernikahan", "ngunduh"] : [t.acara];
+  const linkTamu = (t, a) => ACARA[a].base + "?to=" + encodeURIComponent(t.nama).replace(/%20/g, "+");
+  const pesanTamu = (t, a) => T[a][t.versi].replaceAll("{nama}", t.nama).replaceAll("{link}", linkTamu(t, a));
+  const waktu = (iso) => iso ? new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
 
   async function salin(teks) {
-    try { await navigator.clipboard.writeText(teks); } catch (e) { const t = document.createElement("textarea"); t.value = teks; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    try { await navigator.clipboard.writeText(teks); }
+    catch (e) { const t = document.createElement("textarea"); t.value = teks; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
     kabar("Tersalin");
   }
 
-  function gambar() {
-    const lihat = tamu.filter((t) => acara === "semua" || t.acara === acara);
-    // ringkasan
-    const r = $("#ringkas"); r.textContent = "";
-    const k = (judul, a, b) => { const d = document.createElement("div"); d.append(judul); const bb = document.createElement("b"); bb.textContent = a + " / " + b; d.append(bb); r.append(d); };
-    k("Sudah dikirim", lihat.filter((t) => t.dikirim).length, lihat.length);
-    k("Belum dikirim", lihat.filter((t) => !t.dikirim).length, lihat.length);
-    // daftar
-    const st = $("#fStatus").value, cari = $("#fCari").value.trim().toLowerCase();
-    const tampil = lihat.filter((t) => (st === "semua" || (st === "sudah") === !!t.dikirim) && (!cari || t.nama.toLowerCase().includes(cari)));
-    const box = $("#daftar"); box.textContent = "";
-    tampil.forEach((t) => {
-      const el = document.createElement("div"); el.className = "kartu tamu" + (t.dikirim ? " terkirim" : "");
-      const nama = document.createElement("div"); nama.className = "nama"; nama.textContent = t.nama;
-      if (acara === "semua") { const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = NAMA_ACARA[t.acara]; nama.append(tg); }
-      if (t.versi === "teman") { const tg = document.createElement("span"); tg.className = "tag teman"; tg.textContent = "teman"; nama.append(tg); }
-      const stt = document.createElement("div"); stt.className = "status" + (t.dikirim ? " ok" : "");
-      stt.textContent = t.dikirim ? "✓ Dikirim oleh " + (t.oleh || "—") + " · " + waktu(t.dikirim) : (t.wa ? "Belum dikirim · WA " + t.wa : "Belum dikirim · nomor WA kosong (pilih kontak di WhatsApp)");
-      const aksi = document.createElement("div"); aksi.className = "baris";
-      const wa = document.createElement("a"); wa.className = "tb wa"; wa.target = "_blank"; wa.rel = "noopener";
-      wa.textContent = t.dikirim ? "Kirim ulang" : "Kirim WA";
-      wa.href = (t.wa ? "https://wa.me/" + nomorWA(t.wa) : "https://wa.me/") + "?text=" + encodeURIComponent(pesanTamu(t));
-      wa.addEventListener("click", () => { if (!t.dikirim) tandai(t, false); });
-      const bSalin = document.createElement("button"); bSalin.className = "garis"; bSalin.textContent = "Salin pesan"; bSalin.onclick = () => salin(pesanTamu(t));
-      const bLink = document.createElement("button"); bLink.className = "garis"; bLink.textContent = "Salin link"; bLink.onclick = () => salin(linkTamu(t));
-      aksi.append(wa, bSalin, bLink);
-      const lain = document.createElement("div"); lain.className = "baris";
-      const mk = (teks, fn, cls) => { const b = document.createElement("button"); b.className = "garis " + (cls || ""); b.style.minHeight = "34px"; b.style.fontSize = "13px"; b.textContent = teks; b.onclick = fn; return b; };
-      if (t.dikirim) lain.append(mk("Batal tandai", () => tandai(t, true)));
-      else lain.append(mk("Tandai sudah dikirim", () => tandai(t, false)));
-      lain.append(mk("Ubah", () => ubah(t)), mk("Hapus", () => hapus(t)));
-      el.append(nama, stt, aksi, lain);
-      box.append(el);
-    });
-    $("#kosong").hidden = tampil.length > 0;
+  // ---------- Rekap ----------
+  function gambarRekap() {
+    const tb = $("#rekap"); tb.textContent = "";
+    const kepala = el("tr"); ["Tamu milik", "Tamu", "Pernikahan terkirim", "Ngunduh terkirim"].forEach((h) => kepala.append(el("th", "", h))); tb.append(kepala);
+    const hitung = (daftar) => {
+      const r = { n: daftar.length, p: [0, 0], g: [0, 0] };
+      daftar.forEach((t) => { const d = diundang(t);
+        if (d.includes("pernikahan")) { r.p[1]++; if (t.kirim.pernikahan) r.p[0]++; }
+        if (d.includes("ngunduh")) { r.g[1]++; if (t.kirim.ngunduh) r.g[0]++; } });
+      return r;
+    };
+    const baris = (judul, daftar, cls) => { const r = hitung(daftar), tr = el("tr", cls || "");
+      tr.append(el("td", "", judul), el("td", "", String(r.n)));
+      [r.p, r.g].forEach(([a, b]) => { const td = el("td"); const bb = el("b", "", a + " / " + b); td.append(bb, document.createTextNode(b ? "  (" + Math.round(a / b * 100) + "%)" : "")); tr.append(td); });
+      tb.append(tr); };
+    AKUN.forEach((a) => baris(a, tamu.filter((t) => t.pemilik === a)));
+    const lain = tamu.filter((t) => !AKUN.includes(t.pemilik)); if (lain.length) baris("Lainnya", lain);
+    baris("Total", tamu, "total");
+    const oleh = AKUN.map((a) => a + ": " + tamu.reduce((n, t) => n + (t.oleh.pernikahan === a) + (t.oleh.ngunduh === a), 0) + " pesan").join(" · ");
+    $("#rekapOleh").textContent = "Pesan yang sudah dikirim — " + oleh;
   }
 
-  async function tandai(t, batal) {
-    try { await api("tamu-tandai", { id: t.id, oleh: OLEH, batal: !!batal }); gambar(); kabar(batal ? "Tanda dibatalkan" : "Ditandai sudah dikirim"); }
-    catch (e) { kabar(e.message, true); }
+  // ---------- Daftar tamu ----------
+  function relevan(t) { const d = diundang(t); return filter.acara === "semua" ? d : d.filter((a) => a === filter.acara); }
+
+  function gambar() {
+    gambarRekap();
+    const st = $("#fStatus").value, cari = $("#fCari").value.trim().toLowerCase();
+    const tampil = tamu.filter((t) => {
+      if (filter.pemilik !== "semua" && t.pemilik !== filter.pemilik) return false;
+      const r = relevan(t); if (!r.length) return false;
+      if (st === "belum" && r.every((a) => t.kirim[a])) return false;
+      if (st === "sudah" && !r.every((a) => t.kirim[a])) return false;
+      return !cari || t.nama.toLowerCase().includes(cari);
+    });
+    const box = $("#daftar"); box.textContent = "";
+    tampil.forEach((t) => {
+      const k = el("div", "kartu tamu");
+      const nama = el("div", "nama", t.nama);
+      nama.append(el("span", "tag", "Tamu " + (t.pemilik || "?")));
+      if (t.versi === "teman") nama.append(el("span", "tag teman", "teman"));
+      k.append(nama, el("div", "redup", (t.wa ? "WA " + t.wa : "Nomor WA kosong — pilih kontak di WhatsApp") + " · diundang: " + NAMA_UNDANGAN[t.acara]));
+      relevan(t).forEach((a) => {
+        const sudah = !!t.kirim[a];
+        const ev = el("div", "ev" + (sudah ? " ok" : ""));
+        ev.append(el("div", "judul", ACARA[a].nama + " · " + ACARA[a].tempat));
+        ev.append(el("div", "st", sudah ? "✓ Dikirim oleh " + (t.oleh[a] || "—") + " · " + waktu(t.kirim[a]) : "Belum dikirim"));
+        const b = el("div", "baris");
+        const wa = el("a", "tb wa kecil", sudah ? "Kirim ulang" : "Kirim WA");
+        wa.target = "_blank"; wa.rel = "noopener";
+        wa.href = (t.wa ? "https://wa.me/" + nomorWA(t.wa) : "https://wa.me/") + "?text=" + encodeURIComponent(pesanTamu(t, a));
+        wa.addEventListener("click", () => { if (!t.kirim[a]) tandai(t, a, false); });
+        const bP = el("button", "garis kecil", "Salin pesan"); bP.onclick = () => salin(pesanTamu(t, a));
+        const bL = el("button", "garis kecil", "Salin link"); bL.onclick = () => salin(linkTamu(t, a));
+        const bT = el("button", "garis kecil", sudah ? "Batal tandai" : "Tandai terkirim"); bT.onclick = () => tandai(t, a, sudah);
+        b.append(wa, bP, bL, bT); ev.append(b); k.append(ev);
+      });
+      const bawah = el("div", "baris"); bawah.style.marginTop = "10px";
+      const bU = el("button", "garis kecil", "Ubah"); bU.onclick = () => bukaUbah(t);
+      const bH = el("button", "garis kecil", "Hapus"); bH.onclick = () => hapus(t);
+      bawah.append(bU, bH); k.append(bawah);
+      box.append(k);
+    });
+    $("#kosong").hidden = tampil.length > 0;
+    $("#jumlahTampil").textContent = tampil.length + " tamu ditampilkan";
   }
-  async function ubah(t) {
-    const wa = prompt("Nomor WA untuk " + t.nama + " (kosongkan bila tidak ada):", t.wa);
-    if (wa === null) return;
-    const versi = prompt("Versi pesan: formal atau teman", t.versi);
-    if (versi === null) return;
-    try { await api("tamu-ubah", { id: t.id, nama: t.nama, wa, versi: /^teman/i.test(versi) ? "teman" : "formal", acara: t.acara }); gambar(); kabar("Tersimpan"); }
+
+  async function tandai(t, a, batal) {
+    try { await api("tamu-tandai", { id: t.id, acara: a, batal: !!batal }); gambar(); kabar(batal ? "Tanda dibatalkan" : ACARA[a].nama + ": ditandai terkirim"); }
     catch (e) { kabar(e.message, true); }
   }
   async function hapus(t) {
@@ -285,48 +358,142 @@ Asa & Amrizal
     try { await api("tamu-hapus", { id: t.id }); gambar(); kabar("Dihapus"); } catch (e) { kabar(e.message, true); }
   }
 
+  let sedangDiubah = null;
+  function bukaUbah(t) {
+    sedangDiubah = t;
+    $("#uNama").value = t.nama; $("#uWa").value = t.wa; $("#uVersi").value = t.versi; $("#uAcara").value = t.acara; $("#uPemilik").value = AKUN.includes(t.pemilik) ? t.pemilik : AKUNKU;
+    $("#dlgUbah").showModal();
+  }
+  $("#uBatal").onclick = () => $("#dlgUbah").close();
+  $("#uSimpan").onclick = async () => {
+    const t = sedangDiubah; if (!t) return;
+    const nama = $("#uNama").value.trim(); if (!nama) { kabar("Nama wajib diisi.", true); return; }
+    try { await api("tamu-ubah", { id: t.id, nama, wa: $("#uWa").value, versi: $("#uVersi").value, acara: $("#uAcara").value, pemilik: $("#uPemilik").value }); $("#dlgUbah").close(); gambar(); kabar("Tersimpan"); }
+    catch (e) { kabar(e.message, true); }
+  };
+
+  // ---------- Tambah & impor ----------
+  const pecahCsv = (b, sep) => { const out = []; let cur = "", q = false; for (const ch of b) { if (ch === '"') q = !q; else if (ch === sep && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map((s) => s.trim()); };
+  const kenaliAcara = (v) => { v = String(v || "").toLowerCase(); const g = /ngunduh|bojonegoro/.test(v), p = /nikah|pernikahan|wedding|kediri/.test(v); return g && !p ? "ngunduh" : p && !g ? "pernikahan" : "keduanya"; };
+  const kenaliPemilik = (v, bawaan) => { v = String(v || "").toLowerCase(); return /asa/.test(v) ? "Asa" : /amrizal|rizki/.test(v) ? "Amrizal" : bawaan; };
+
+  async function kirimTamu(baru) {
+    let tambah = 0, lewati = 0;
+    for (let i = 0; i < baru.length; i += 500) { const j = await api("tamu-tambah", { tamu: baru.slice(i, i + 500) }); tambah += j.tambah || 0; lewati += j.lewati || 0; }
+    gambar(); kabar(tambah + " tamu ditambahkan" + (lewati ? ", " + lewati + " dilewati (nama sudah ada)" : ""));
+  }
+
   $("#bTambah").addEventListener("click", async () => {
-    const pecah = (b) => { const out = []; let cur = "", q = false; for (const ch of b) { if (ch === '"') q = !q; else if (ch === "," && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map((s) => s.trim()); };
-    const ac = $("#fAcaraTambah").value;
-    const baru = $("#fDaftar").value.split(/\r?\n/).map(pecah).filter((k) => k[0]).map(([nama, wa, versi]) => ({ nama, wa, versi: /^teman/i.test(versi || "") ? "teman" : "formal", acara: ac }));
+    const ac = $("#fAcaraTambah").value, pm = $("#fPemilikTambah").value;
+    const baru = $("#fDaftar").value.split(/\r?\n/).map((b) => pecahCsv(b, ",")).filter((k) => k[0])
+      .map(([nama, wa, versi]) => ({ nama, wa, versi: /^teman/i.test(versi || "") ? "teman" : "formal", acara: ac, pemilik: pm }));
     if (!baru.length) { kabar("Isi daftar tamu dulu.", true); return; }
     $("#bTambah").disabled = true;
-    try { const j = await api("tamu-tambah", { tamu: baru }); $("#fDaftar").value = ""; gambar(); kabar(j.tambah + " tamu ditambahkan" + (j.lewati ? ", " + j.lewati + " dilewati (sudah ada)" : "")); }
-    catch (e) { kabar(e.message, true); }
+    try { await kirimTamu(baru); $("#fDaftar").value = ""; } catch (e) { kabar(e.message, true); }
     $("#bTambah").disabled = false;
   });
 
-  document.querySelectorAll("#tabAcara button").forEach((b) => b.addEventListener("click", () => {
-    acara = b.dataset.a;
-    document.querySelectorAll("#tabAcara button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-    if (acara !== "semua") $("#fAcaraTambah").value = acara;
+  // SheetJS dimuat hanya saat dibutuhkan (impor/ekspor Excel)
+  let xlsxSiap = null;
+  const muatXlsx = () => xlsxSiap || (xlsxSiap = new Promise((ok, gagal) => {
+    if (window.XLSX) return ok(window.XLSX);
+    const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+    s.onload = () => ok(window.XLSX); s.onerror = () => { xlsxSiap = null; gagal(new Error("Gagal memuat pembaca Excel. Periksa internet.")); };
+    document.head.append(s);
+  }));
+
+  $("#fImpor").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try {
+      let baris;
+      if (/\.xlsx?$/i.test(f.name)) {
+        const X = await muatXlsx(); const wb = X.read(await f.arrayBuffer(), { type: "array" });
+        baris = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" }).map((r) => r.map((v) => String(v).trim()));
+      } else {
+        const teks = (await f.text()).replace(/^﻿/, ""); const pertama = teks.split(/\r?\n/)[0] || "";
+        const sep = (pertama.match(/;/g) || []).length > (pertama.match(/,/g) || []).length ? ";" : ",";
+        baris = teks.split(/\r?\n/).filter((b) => b.trim()).map((b) => pecahCsv(b, sep));
+      }
+      baris = baris.filter((r) => r.some((v) => v));
+      if (!baris.length) { kabar("File kosong.", true); return; }
+      // Kenali kolom dari judul (baris pertama); bila tanpa judul, pakai urutan Nama, NomorWA, Versi, Acara, Pemilik
+      const kepala = baris[0].map((h) => h.toLowerCase());
+      let iN = 0, iW = 1, iV = 2, iA = 3, iP = 4;
+      if (kepala.some((h) => /^nama/.test(h))) {
+        const cari = (re) => kepala.findIndex((h) => re.test(h));
+        iN = cari(/^nama/); iW = cari(/wa|hp|telepon|telp|nomor|phone/); iV = cari(/versi/); iA = cari(/acara|undang/); iP = cari(/pemilik|milik|tamu dari/);
+        baris = baris.slice(1);
+      }
+      const ambil = (r, i) => (i >= 0 ? r[i] || "" : "");
+      const baru = baris.filter((r) => ambil(r, iN)).map((r) => ({ nama: ambil(r, iN), wa: ambil(r, iW), versi: /teman/i.test(ambil(r, iV)) ? "teman" : "formal",
+        acara: kenaliAcara(ambil(r, iA)), pemilik: kenaliPemilik(ambil(r, iP), AKUNKU) }));
+      if (!baru.length) { kabar("Tidak ada nama tamu di file.", true); return; }
+      if (!confirm("Tambahkan " + baru.length + " tamu dari " + f.name + "? Nama yang sudah ada akan dilewati.")) return;
+      await kirimTamu(baru);
+    } catch (err) { kabar(err.message || "Gagal membaca file.", true); }
+  });
+
+  // ---------- Ekspor ----------
+  function barisEkspor() {
+    const judul = ["Nama", "NomorWA", "Versi", "Diundang ke", "Tamu milik", "Status Pernikahan", "Dikirim Pernikahan", "Oleh (Pernikahan)", "Link Pernikahan", "Status Ngunduh", "Dikirim Ngunduh", "Oleh (Ngunduh)", "Link Ngunduh"];
+    const isi = tamu.map((t) => { const d = diundang(t); const kol = (a) => d.includes(a) ? [t.kirim[a] ? "Sudah" : "Belum", waktu(t.kirim[a]), t.oleh[a], linkTamu(t, a)] : ["Tidak diundang", "", "", ""];
+      return [t.nama, t.wa, t.versi, NAMA_UNDANGAN[t.acara], t.pemilik, ...kol("pernikahan"), ...kol("ngunduh")]; });
+    return [judul, ...isi];
+  }
+  const namaBerkas = (ext) => "rekap-tamu-asa-amrizal-" + new Date().toISOString().slice(0, 10) + "." + ext;
+  const unduh = (blob, nama) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nama; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  $("#bCsv").onclick = () => {
+    const q = (s) => '"' + String(s ?? "").replace(/"/g, '""') + '"';
+    unduh(new Blob(["﻿" + barisEkspor().map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }), namaBerkas("csv"));
+  };
+  $("#bXlsx").onclick = async () => {
+    try {
+      const X = await muatXlsx(); const wb = X.utils.book_new();
+      const ws = X.utils.aoa_to_sheet(barisEkspor()); ws["!cols"] = [28, 15, 8, 14, 11, 10, 16, 12, 50, 10, 16, 12, 50].map((w) => ({ wch: w }));
+      X.utils.book_append_sheet(wb, ws, "Tamu");
+      const rk = [["Tamu milik", "Jumlah tamu", "Pernikahan terkirim", "Pernikahan diundang", "Ngunduh terkirim", "Ngunduh diundang"]];
+      [...AKUN, "Total"].forEach((a) => { const d = a === "Total" ? tamu : tamu.filter((t) => t.pemilik === a); let p = [0, 0], g = [0, 0];
+        d.forEach((t) => { const u = diundang(t); if (u.includes("pernikahan")) { p[1]++; if (t.kirim.pernikahan) p[0]++; } if (u.includes("ngunduh")) { g[1]++; if (t.kirim.ngunduh) g[0]++; } });
+        rk.push([a, d.length, p[0], p[1], g[0], g[1]]); });
+      X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(rk), "Rekap");
+      X.writeFile(wb, namaBerkas("xlsx"));
+    } catch (e) { kabar(e.message, true); }
+  };
+
+  // ---------- Filter ----------
+  const pasangPilih = (id, kunci) => document.querySelectorAll(id + " button").forEach((b) => b.addEventListener("click", () => {
+    filter[kunci] = b.dataset.v;
+    document.querySelectorAll(id + " button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
     gambar();
   }));
+  pasangPilih("#pPemilik", "pemilik"); pasangPilih("#pAcara", "acara");
   $("#fStatus").addEventListener("change", gambar);
   $("#fCari").addEventListener("input", gambar);
 
+  // ---------- Masuk ----------
   async function masuk() {
     const g = $("#galatMasuk"); g.hidden = true;
-    PIN = $("#fPin").value.trim(); OLEH = $("#fOleh").value.trim();
-    if ($("#blokEndpoint").hidden === false) ENDPOINT = $("#fEndpoint").value.trim();
-    if (!PIN || !OLEH) { g.hidden = false; g.textContent = "Isi PIN dan nama Anda."; return; }
+    AKUNKU = $("#fAkun").value; PIN = $("#fPin").value.trim();
+    if (!$("#blokEndpoint").hidden) ENDPOINT = $("#fEndpoint").value.trim();
+    if (!PIN) { g.hidden = false; g.textContent = "Isi PIN Anda."; return; }
     $("#bMasuk").disabled = true;
     try {
-      await api("tamu-baca");
-      if ($("#fIngat").checked) { simpan("pin", PIN); simpan("oleh", OLEH); if (!D.RSVP_ENDPOINT) simpan("endpoint", ENDPOINT); }
-      else { hapusSimpan("pin"); simpan("oleh", OLEH); }
-      $("#masuk").hidden = true; $("#app").hidden = false; $("#tOleh").textContent = OLEH; gambar();
+      const j = await api("tamu-baca"); AKUNKU = j.akun || AKUNKU;
+      simpan("akun", AKUNKU);
+      if ($("#fIngat").checked) { simpan("pin", PIN); if (!D.RSVP_ENDPOINT) simpan("endpoint", ENDPOINT); } else lupakan("pin");
+      $("#masuk").hidden = true; $("#app").hidden = false; $("#tAkun").textContent = AKUNKU; $("#fPemilikTambah").value = AKUNKU;
+      gambar();
     } catch (e) { g.hidden = false; g.textContent = e.message; }
     $("#bMasuk").disabled = false;
   }
   $("#bMasuk").addEventListener("click", masuk);
-  ["#fPin", "#fOleh"].forEach((s) => $(s).addEventListener("keydown", (e) => { if (e.key === "Enter") masuk(); }));
-  $("#bKeluar").addEventListener("click", () => { hapusSimpan("pin"); PIN = ""; tamu = []; $("#app").hidden = true; $("#masuk").hidden = false; $("#fPin").value = ""; });
+  $("#fPin").addEventListener("keydown", (e) => { if (e.key === "Enter") masuk(); });
+  $("#bKeluar").addEventListener("click", () => { lupakan("pin"); PIN = ""; tamu = []; $("#app").hidden = true; $("#masuk").hidden = false; $("#fPin").value = ""; });
 
-  // Awal: isi dari ingatan perangkat; masuk otomatis bila PIN tersimpan
-  $("#fOleh").value = baca("oleh"); $("#fPin").value = baca("pin");
-  if (!ENDPOINT || !D.RSVP_ENDPOINT) { $("#blokEndpoint").hidden = !!D.RSVP_ENDPOINT; $("#fEndpoint").value = ENDPOINT; }
-  if ($("#fPin").value && $("#fOleh").value && ENDPOINT) masuk();
+  if (baca("akun")) $("#fAkun").value = baca("akun");
+  $("#fPin").value = baca("pin");
+  if (!D.RSVP_ENDPOINT) { $("#blokEndpoint").hidden = false; $("#fEndpoint").value = ENDPOINT; }
+  if ($("#fPin").value && ENDPOINT) masuk();
 }
 </script>
 </body>

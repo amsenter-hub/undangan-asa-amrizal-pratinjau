@@ -65,11 +65,17 @@ function doGet(e) {
 
 /* ======================================================================
  * DAFTAR TAMU BERSAMA (halaman /admin/ di situs undangan)
- * PIN TIDAK ditulis di sini. Atur di Apps Script: Setelan proyek (ikon roda gigi)
- * > Properti skrip > Tambah properti: nama PIN_ADMIN, nilai = PIN pilihan Anda.
+ * Dua akun: Amrizal dan Asa, masing-masing dengan PIN sendiri.
+ * PIN TIDAK ditulis di file ini (file ini ikut terunggah ke GitHub).
+ * Atur sekali di Apps Script: Setelan proyek (ikon roda gigi) > Properti skrip:
+ *   PIN_AMRIZAL = PIN Amrizal
+ *   PIN_ASA     = PIN Asa
  * ====================================================================== */
-const NAMA_SHEET_TAMU = 'Tamu';
-const KOLOM_TAMU = ['ID', 'Nama', 'NomorWA', 'Versi', 'Acara', 'Dikirim', 'Oleh'];
+const AKUN = ['Amrizal', 'Asa'];
+const NAMA_SHEET_TAMU = 'Daftar Tamu';
+const KOLOM_TAMU = ['ID', 'Nama', 'NomorWA', 'Versi', 'Acara', 'Pemilik',
+  'Kirim Pernikahan', 'Oleh (Pernikahan)', 'Kirim Ngunduh', 'Oleh (Ngunduh)', 'Ditambahkan'];
+const JML_KOLOM = KOLOM_TAMU.length;
 
 function sheetTamu_() {
   const ss = ID_SHEET ? SpreadsheetApp.openById(ID_SHEET) : SpreadsheetApp.getActiveSpreadsheet();
@@ -83,28 +89,36 @@ function sheetTamu_() {
   return sh;
 }
 
-function cekPin_(pin) {
+// Kembalikan nama akun resmi bila PIN cocok, atau kode galat
+function cekPin_(akun, pin) {
+  const nama = AKUN.find(a => a.toLowerCase() === String(akun || '').toLowerCase());
+  if (!nama) return { galat: 'akun' };
   const cache = CacheService.getScriptCache();
   const gagal = parseInt(cache.get('pin_gagal') || '0', 10);
-  if (gagal >= 10) return 'terkunci'; // terlalu banyak salah, tunggu 10 menit
-  const benar = PropertiesService.getScriptProperties().getProperty('PIN_ADMIN');
-  if (!benar) return 'belum-diatur';
-  if (String(pin || '') !== benar) { cache.put('pin_gagal', String(gagal + 1), 600); return 'salah'; }
+  if (gagal >= 10) return { galat: 'terkunci' }; // terlalu banyak salah, tunggu 10 menit
+  const benar = PropertiesService.getScriptProperties().getProperty('PIN_' + nama.toUpperCase());
+  if (!benar) return { galat: 'belum-diatur' };
+  if (String(pin || '') !== benar) { cache.put('pin_gagal', String(gagal + 1), 600); return { galat: 'salah' }; }
   cache.remove('pin_gagal');
-  return 'ok';
+  return { nama: nama };
 }
+
+const acara_ = (v) => (v === 'pernikahan' || v === 'ngunduh') ? v : 'keduanya';
+const pemilik_ = (v, bawaan) => AKUN.find(a => a.toLowerCase() === String(v || '').toLowerCase()) || bawaan;
+const tgl_ = (v) => v instanceof Date ? v.toISOString() : '';
 
 function bacaTamu_(sh) {
   const n = sh.getLastRow();
   if (n < 2) return [];
-  return sh.getRange(2, 1, n - 1, 7).getValues().map(r => ({
+  return sh.getRange(2, 1, n - 1, JML_KOLOM).getValues().map(r => ({
     id: String(r[0]),
     nama: String(r[1]).replace(/^'/, ''),
     wa: String(r[2]),
     versi: r[3] === 'teman' ? 'teman' : 'formal',
-    acara: r[4] === 'ngunduh' ? 'ngunduh' : 'pernikahan',
-    dikirim: r[5] instanceof Date ? r[5].toISOString() : '',
-    oleh: String(r[6] || '')
+    acara: acara_(r[4]),
+    pemilik: String(r[5] || ''),
+    kirim: { pernikahan: tgl_(r[6]), ngunduh: tgl_(r[8]) },
+    oleh: { pernikahan: String(r[7] || ''), ngunduh: String(r[9] || '') }
   }));
 }
 
@@ -117,39 +131,39 @@ function barisId_(sh, id) {
 }
 
 function admin_(d) {
-  const st = cekPin_(d.pin);
-  if (st !== 'ok') return json_({ ok: false, pesan: st });
+  const masuk = cekPin_(d.akun, d.pin);
+  if (masuk.galat) return json_({ ok: false, pesan: masuk.galat });
+  const saya = masuk.nama;
   const sh = sheetTamu_();
   let info = {};
   if (d.aksi === 'tamu-tambah') {
     const ada = {};
-    bacaTamu_(sh).forEach(t => { ada[t.nama.toLowerCase() + '|' + t.acara] = true; });
+    bacaTamu_(sh).forEach(t => { ada[t.nama.toLowerCase()] = true; });
     const baru = [];
     let lewati = 0;
-    (d.tamu || []).slice(0, 300).forEach(t => {
+    (d.tamu || []).slice(0, 500).forEach(t => {
       const nama = bersih_(t.nama, 60);
       if (!nama) return;
-      const acara = t.acara === 'ngunduh' ? 'ngunduh' : 'pernikahan';
-      const kunci = nama.toLowerCase() + '|' + acara;
-      if (ada[kunci]) { lewati++; return; }
-      ada[kunci] = true;
+      if (ada[nama.toLowerCase()]) { lewati++; return; }
+      ada[nama.toLowerCase()] = true;
       baru.push([Utilities.getUuid().slice(0, 8), nama, String(t.wa || '').replace(/\D/g, '').slice(0, 16),
-        t.versi === 'teman' ? 'teman' : 'formal', acara, '', '']);
+        t.versi === 'teman' ? 'teman' : 'formal', acara_(t.acara), pemilik_(t.pemilik, saya), '', '', '', '', new Date()]);
     });
-    if (baru.length) sh.getRange(sh.getLastRow() + 1, 1, baru.length, 7).setValues(baru);
+    if (baru.length) sh.getRange(sh.getLastRow() + 1, 1, baru.length, JML_KOLOM).setValues(baru);
     info = { tambah: baru.length, lewati: lewati };
   } else if (d.aksi === 'tamu-tandai') {
     const b = barisId_(sh, d.id);
-    if (b > 0) sh.getRange(b, 6, 1, 2).setValues([[d.batal ? '' : new Date(), d.batal ? '' : bersih_(d.oleh, 30)]]);
+    const kol = d.acara === 'ngunduh' ? 9 : 7;
+    if (b > 0) sh.getRange(b, kol, 1, 2).setValues([[d.batal ? '' : new Date(), d.batal ? '' : saya]]);
   } else if (d.aksi === 'tamu-ubah') {
     const b = barisId_(sh, d.id);
-    if (b > 0) sh.getRange(b, 2, 1, 4).setValues([[bersih_(d.nama, 60), String(d.wa || '').replace(/\D/g, '').slice(0, 16),
-      d.versi === 'teman' ? 'teman' : 'formal', d.acara === 'ngunduh' ? 'ngunduh' : 'pernikahan']]);
+    if (b > 0) sh.getRange(b, 2, 1, 5).setValues([[bersih_(d.nama, 60), String(d.wa || '').replace(/\D/g, '').slice(0, 16),
+      d.versi === 'teman' ? 'teman' : 'formal', acara_(d.acara), pemilik_(d.pemilik, saya)]]);
   } else if (d.aksi === 'tamu-hapus') {
     const b = barisId_(sh, d.id);
     if (b > 0) sh.deleteRow(b);
   } else if (d.aksi !== 'tamu-baca') {
     return json_({ ok: false, pesan: 'aksi-tidak-dikenal' });
   }
-  return json_(Object.assign({ ok: true, tamu: bacaTamu_(sh) }, info));
+  return json_(Object.assign({ ok: true, akun: saya, tamu: bacaTamu_(sh) }, info));
 }
