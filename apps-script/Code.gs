@@ -74,7 +74,7 @@ function doGet(e) {
 const AKUN = ['Amrizal', 'Asa'];
 const NAMA_SHEET_TAMU = 'Daftar Tamu';
 const KOLOM_TAMU = ['ID', 'Nama', 'NomorWA', 'Versi', 'Acara', 'Pemilik',
-  'Kirim Pernikahan', 'Oleh (Pernikahan)', 'Kirim Ngunduh', 'Oleh (Ngunduh)', 'Ditambahkan'];
+  'Kirim Pernikahan', 'Oleh (Pernikahan)', 'Kirim Ngunduh', 'Oleh (Ngunduh)', 'Ditambahkan', 'Sesi'];
 const JML_KOLOM = KOLOM_TAMU.length;
 
 function sheetTamu_() {
@@ -86,6 +86,7 @@ function sheetTamu_() {
     sh.setFrozenRows(1);
     sh.getRange('C:C').setNumberFormat('@'); // nomor WA sebagai teks
   }
+  if (sh.getRange(1, 12).getValue() === '') sh.getRange(1, 12).setValue('Sesi'); // kolom Sesi untuk sheet lama
   return sh;
 }
 
@@ -106,6 +107,7 @@ function cekPin_(akun, pin) {
 const acara_ = (v) => (v === 'pernikahan' || v === 'ngunduh') ? v : 'keduanya';
 const pemilik_ = (v, bawaan) => AKUN.find(a => a.toLowerCase() === String(v || '').toLowerCase()) || bawaan;
 const tgl_ = (v) => v instanceof Date ? v.toISOString() : '';
+const sesi_ = (v) => String(v) === '2' ? '2' : '1'; // sesi resepsi: 1 = 12.00-13.00, 2 = 13.00-14.00
 
 function bacaTamu_(sh) {
   const n = sh.getLastRow();
@@ -118,7 +120,8 @@ function bacaTamu_(sh) {
     acara: acara_(r[4]),
     pemilik: String(r[5] || ''),
     kirim: { pernikahan: tgl_(r[6]), ngunduh: tgl_(r[8]) },
-    oleh: { pernikahan: String(r[7] || ''), ngunduh: String(r[9] || '') }
+    oleh: { pernikahan: String(r[7] || ''), ngunduh: String(r[9] || '') },
+    sesi: sesi_(r[11])
   }));
 }
 
@@ -147,7 +150,7 @@ function admin_(d) {
       if (ada[nama.toLowerCase()]) { lewati++; return; }
       ada[nama.toLowerCase()] = true;
       baru.push([Utilities.getUuid().slice(0, 8), nama, String(t.wa || '').replace(/\D/g, '').slice(0, 16),
-        t.versi === 'teman' ? 'teman' : 'formal', acara_(t.acara), pemilik_(t.pemilik, saya), '', '', '', '', new Date()]);
+        t.versi === 'teman' ? 'teman' : 'formal', acara_(t.acara), pemilik_(t.pemilik, saya), '', '', '', '', new Date(), sesi_(t.sesi)]);
     });
     if (baru.length) sh.getRange(sh.getLastRow() + 1, 1, baru.length, JML_KOLOM).setValues(baru);
     info = { tambah: baru.length, lewati: lewati };
@@ -159,6 +162,7 @@ function admin_(d) {
     const b = barisId_(sh, d.id);
     if (b > 0) sh.getRange(b, 2, 1, 5).setValues([[bersih_(d.nama, 60), String(d.wa || '').replace(/\D/g, '').slice(0, 16),
       d.versi === 'teman' ? 'teman' : 'formal', acara_(d.acara), pemilik_(d.pemilik, saya)]]);
+    if (b > 0) sh.getRange(b, 12).setValue(sesi_(d.sesi));
   } else if (d.aksi === 'tamu-hapus') {
     const b = barisId_(sh, d.id);
     if (b > 0) sh.deleteRow(b);

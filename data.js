@@ -41,8 +41,13 @@ window.UNDANGAN = {
     },
     {
       nama: "Resepsi",
-      mulai: "2027-01-03T11:00:00+07:00",
+      mulai: "2027-01-03T12:00:00+07:00",
       selesai: "2027-01-03T14:00:00+07:00",
+      // Dua sesi. Link tamu berisi &sesi=1 atau &sesi=2 sehingga tamu hanya melihat jam sesinya.
+      sesi: [
+        { nama: "Sesi 1", mulai: "2027-01-03T12:00:00+07:00", selesai: "2027-01-03T13:00:00+07:00" },
+        { nama: "Sesi 2", mulai: "2027-01-03T13:00:00+07:00", selesai: "2027-01-03T14:00:00+07:00" }
+      ],
       jamPasti: true,
       zona: "WIB",
       tempat: "Godhong Resto, Bukit Daun Hotel & Resort",

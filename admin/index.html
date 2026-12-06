@@ -54,6 +54,7 @@
   .kol-acara{min-width:230px}
   table.daftar td.kol-acara.ok{background:var(--okbg)!important}
   .kol-acara.tidak{color:#B0A48C;font-size:13px;font-style:italic}
+  .sesi-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--hutan);background:#E8EEDC;border-radius:6px;padding:1px 7px;margin-bottom:4px}
   .kol-acara .st{font-size:12.5px;color:var(--redup);margin-bottom:6px}
   .kol-acara.ok .st{color:var(--ok);font-weight:700}
   .aksi{display:flex;flex-wrap:wrap;gap:4px}
@@ -108,7 +109,7 @@
         <button class="garis kecil" id="bCsv">Unduh CSV</button>
         <label class="tb garis kecil" style="margin:0">Impor CSV / Excel<input type="file" id="fImpor" accept=".csv,.txt,.xlsx,.xls" hidden></label>
       </div>
-      <p class="redup" style="margin:6px 0 0">Kolom impor: Nama, NomorWA, Versi (formal/teman), Acara (Pernikahan/Ngunduh/Keduanya), Pemilik (Amrizal/Asa). Hanya Nama yang wajib.</p>
+      <p class="redup" style="margin:6px 0 0">Kolom impor: Nama, NomorWA, Versi (formal/teman), Acara (Pernikahan/Ngunduh/Keduanya), Pemilik (Amrizal/Asa), Sesi (1 = 12.00–13.00, 2 = 13.00–14.00). Hanya Nama yang wajib.</p>
     </div>
 
     <div class="kartu" id="blokTambah">
@@ -125,6 +126,8 @@
         <div><label for="fPemilikTambah">Tamu milik</label>
           <select id="fPemilikTambah"><option>Amrizal</option><option>Asa</option></select></div>
       </div>
+      <div id="blokSesiTambah"><label for="fSesi">Sesi resepsi (Pernikahan, Kediri)</label>
+        <select id="fSesi"><option value="1">Sesi 1 · 12.00 – 13.00 WIB</option><option value="2">Sesi 2 · 13.00 – 14.00 WIB</option></select></div>
       <div class="baris" style="margin-top:12px"><button id="bTambah1">Tambah tamu</button></div>
       <details style="margin-top:14px">
         <summary>Tempel banyak nama sekaligus</summary>
@@ -161,6 +164,7 @@
   </div>
   <label for="uAcara">Diundang ke</label>
   <select id="uAcara"><option value="keduanya">Kedua acara</option><option value="pernikahan">Pernikahan saja</option><option value="ngunduh">Ngunduh mantu saja</option></select>
+  <div id="blokSesiUbah"><label for="uSesi">Sesi resepsi</label><select id="uSesi"><option value="1">Sesi 1 · 12.00 – 13.00 WIB</option><option value="2">Sesi 2 · 13.00 – 14.00 WIB</option></select></div>
   <div class="baris" style="margin-top:14px;justify-content:flex-end"><button class="garis" id="uBatal" type="button">Batal</button><button id="uSimpan" type="button">Simpan</button></div>
 </dialog>
 <div class="toast" id="toast" hidden></div>
@@ -192,7 +196,7 @@ Tanpa mengurangi rasa hormat, dengan memohon rahmat dan rida Allah SWT, perkenan
 
 Ahad, 3 Januari 2027
 Akad Nikah: 09.00 – 10.00 WIB
-Resepsi: 11.00 – 14.00 WIB
+Resepsi: {resepsi}
 Godhong Resto, Bukit Daun Hotel & Resort, Kediri
 
 Lokasi, cerita kami, dan konfirmasi kehadiran dapat dibuka melalui tautan berikut:
@@ -213,7 +217,7 @@ Dengan penuh rasa syukur, kami ingin mengabarkan bahwa kami akan menikah, dan ka
 
 *Asa & Amrizal*
 Ahad, 3 Januari 2027
-Akad 09.00 WIB · Resepsi 11.00 – 14.00 WIB
+Akad 09.00 WIB · Resepsi {resepsi}
 Godhong Resto, Bukit Daun Hotel & Resort, Kediri
 
 Undangan lengkap, lokasi, dan RSVP ada di sini:
@@ -303,8 +307,11 @@ Asa & Amrizal
 
   const nomorWA = (n) => { let d = String(n || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "62" + d.slice(1); if (d.startsWith("8")) d = "62" + d; return d; };
   const diundang = (t) => t.acara === "keduanya" ? ["pernikahan", "ngunduh"] : [t.acara];
-  const linkTamu = (t, a) => ACARA[a].base + "?to=" + encodeURIComponent(t.nama).replace(/%20/g, "+");
-  const pesanTamu = (t, a) => T[a][t.versi].replaceAll("{nama}", t.nama).replaceAll("{link}", linkTamu(t, a));
+  const SESI = { "1": "12.00 – 13.00 WIB", "2": "13.00 – 14.00 WIB" };
+  const sesiDari = (t) => t.sesi === "2" ? "2" : "1";
+  const teksSesi = (t) => "Sesi " + sesiDari(t) + " · " + SESI[sesiDari(t)];
+  const linkTamu = (t, a) => ACARA[a].base + "?to=" + encodeURIComponent(t.nama).replace(/%20/g, "+") + (a === "pernikahan" ? "&sesi=" + sesiDari(t) : "");
+  const pesanTamu = (t, a) => T[a][t.versi].replaceAll("{nama}", t.nama).replaceAll("{link}", linkTamu(t, a)).replaceAll("{resepsi}", SESI[sesiDari(t)]);
   const waktu = (iso) => iso ? new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
 
   async function salin(teks) {
@@ -332,7 +339,9 @@ Asa & Amrizal
     const lain = tamu.filter((t) => !AKUN.includes(t.pemilik)); if (lain.length) baris("Lainnya", lain);
     baris("Total", tamu, "total");
     const oleh = AKUN.map((a) => a + ": " + tamu.reduce((n, t) => n + (t.oleh.pernikahan === a) + (t.oleh.ngunduh === a), 0) + " pesan").join(" · ");
-    $("#rekapOleh").textContent = "Pesan yang sudah dikirim — " + oleh;
+    const keResepsi = tamu.filter((t) => diundang(t).includes("pernikahan"));
+    const perSesi = (n) => keResepsi.filter((t) => sesiDari(t) === n).length;
+    $("#rekapOleh").textContent = "Pesan yang sudah dikirim — " + oleh + ". Resepsi: Sesi 1 (12.00–13.00) " + perSesi("1") + " tamu · Sesi 2 (13.00–14.00) " + perSesi("2") + " tamu.";
   }
 
   // ---------- Daftar tamu ----------
@@ -367,6 +376,7 @@ Asa & Amrizal
         if (!diundang(t).includes(a)) { tr.append(el("td", "kol-acara tidak", "Tidak diundang")); return; }
         const sudah = !!t.kirim[a];
         const td = el("td", "kol-acara" + (sudah ? " ok" : ""));
+        if (a === "pernikahan") td.append(el("div", "sesi-tag", teksSesi(t)));
         td.append(el("div", "st", sudah ? "✓ " + (t.oleh[a] || "—") + " · " + waktu(t.kirim[a]) : "Belum dikirim"));
         const b = el("div", "aksi");
         const wa = el("a", "tb wa mini", sudah ? "Kirim ulang" : "Kirim WA");
@@ -402,14 +412,14 @@ Asa & Amrizal
   let sedangDiubah = null;
   function bukaUbah(t) {
     sedangDiubah = t;
-    $("#uNama").value = t.nama; $("#uWa").value = t.wa; $("#uVersi").value = t.versi; $("#uAcara").value = t.acara; $("#uPemilik").value = AKUN.includes(t.pemilik) ? t.pemilik : AKUNKU;
+    $("#uNama").value = t.nama; $("#uWa").value = t.wa; $("#uVersi").value = t.versi; $("#uAcara").value = t.acara; $("#uPemilik").value = AKUN.includes(t.pemilik) ? t.pemilik : AKUNKU; $("#uSesi").value = sesiDari(t); aturSesi();
     $("#dlgUbah").showModal();
   }
   $("#uBatal").onclick = () => $("#dlgUbah").close();
   $("#uSimpan").onclick = async () => {
     const t = sedangDiubah; if (!t) return;
     const nama = $("#uNama").value.trim(); if (!nama) { kabar("Nama wajib diisi.", true); return; }
-    try { await api("tamu-ubah", { id: t.id, nama, wa: $("#uWa").value, versi: $("#uVersi").value, acara: $("#uAcara").value, pemilik: $("#uPemilik").value }); $("#dlgUbah").close(); gambar(); kabar("Tersimpan"); }
+    try { await api("tamu-ubah", { id: t.id, nama, wa: $("#uWa").value, versi: $("#uVersi").value, acara: $("#uAcara").value, pemilik: $("#uPemilik").value, sesi: $("#uSesi").value }); $("#dlgUbah").close(); gambar(); kabar("Tersimpan"); }
     catch (e) { kabar(e.message, true); }
   };
 
@@ -424,6 +434,13 @@ Asa & Amrizal
     gambar(); kabar(tambah + " tamu ditambahkan" + (lewati ? ", " + lewati + " dilewati (nama sudah ada)" : ""));
   }
 
+  const aturSesi = () => {
+    $("#blokSesiTambah").hidden = $("#fAcaraTambah").value === "ngunduh";
+    $("#blokSesiUbah").hidden = $("#uAcara").value === "ngunduh";
+  };
+  $("#fAcaraTambah").addEventListener("change", aturSesi);
+  $("#uAcara").addEventListener("change", aturSesi);
+
   // Tambah satu tamu lewat form
   $("#bTambah1").addEventListener("click", async () => {
     const nama = $("#fNama").value.trim();
@@ -431,7 +448,7 @@ Asa & Amrizal
     if (tamu.some((t) => t.nama.toLowerCase() === nama.toLowerCase())) { kabar(nama + " sudah ada di daftar.", true); return; }
     $("#bTambah1").disabled = true;
     try {
-      await kirimTamu([{ nama, wa: $("#fWa").value, versi: $("#fVersi").value, acara: $("#fAcaraTambah").value, pemilik: $("#fPemilikTambah").value }]);
+      await kirimTamu([{ nama, wa: $("#fWa").value, versi: $("#fVersi").value, acara: $("#fAcaraTambah").value, pemilik: $("#fPemilikTambah").value, sesi: $("#fSesi").value }]);
       $("#fNama").value = ""; $("#fWa").value = ""; $("#fVersi").value = "formal"; $("#fNama").focus();
     } catch (e) { kabar(e.message, true); }
     $("#bTambah1").disabled = false;
@@ -441,7 +458,7 @@ Asa & Amrizal
   $("#bTambah").addEventListener("click", async () => {
     const ac = $("#fAcaraTambah").value, pm = $("#fPemilikTambah").value;
     const baru = $("#fDaftar").value.split(/\r?\n/).map((b) => pecahCsv(b, ",")).filter((k) => k[0])
-      .map(([nama, wa, versi]) => ({ nama, wa, versi: /^teman/i.test(versi || "") ? "teman" : "formal", acara: ac, pemilik: pm }));
+      .map(([nama, wa, versi]) => ({ nama, wa, versi: /^teman/i.test(versi || "") ? "teman" : "formal", acara: ac, pemilik: pm, sesi: $("#fSesi").value }));
     if (!baru.length) { kabar("Isi daftar tamu dulu.", true); return; }
     $("#bTambah").disabled = true;
     try { await kirimTamu(baru); $("#fDaftar").value = ""; } catch (e) { kabar(e.message, true); }
@@ -473,15 +490,15 @@ Asa & Amrizal
       if (!baris.length) { kabar("File kosong.", true); return; }
       // Kenali kolom dari judul (baris pertama); bila tanpa judul, pakai urutan Nama, NomorWA, Versi, Acara, Pemilik
       const kepala = baris[0].map((h) => h.toLowerCase());
-      let iN = 0, iW = 1, iV = 2, iA = 3, iP = 4;
+      let iN = 0, iW = 1, iV = 2, iA = 3, iP = 4, iS = 5;
       if (kepala.some((h) => /^nama/.test(h))) {
         const cari = (re) => kepala.findIndex((h) => re.test(h));
-        iN = cari(/^nama/); iW = cari(/wa|hp|telepon|telp|nomor|phone/); iV = cari(/versi/); iA = cari(/acara|undang/); iP = cari(/pemilik|milik|tamu dari/);
+        iN = cari(/^nama/); iW = cari(/wa|hp|telepon|telp|nomor|phone/); iV = cari(/versi/); iA = cari(/acara|undang/); iP = cari(/pemilik|milik|tamu dari/); iS = cari(/sesi|jam/);
         baris = baris.slice(1);
       }
       const ambil = (r, i) => (i >= 0 ? r[i] || "" : "");
       const baru = baris.filter((r) => ambil(r, iN)).map((r) => ({ nama: ambil(r, iN), wa: ambil(r, iW), versi: /teman/i.test(ambil(r, iV)) ? "teman" : "formal",
-        acara: kenaliAcara(ambil(r, iA)), pemilik: kenaliPemilik(ambil(r, iP), AKUNKU) }));
+        acara: kenaliAcara(ambil(r, iA)), pemilik: kenaliPemilik(ambil(r, iP), AKUNKU), sesi: /(^|\D)(2|13)(\D|$)|dua/i.test(ambil(r, iS)) ? "2" : "1" }));
       if (!baru.length) { kabar("Tidak ada nama tamu di file.", true); return; }
       if (!confirm("Tambahkan " + baru.length + " tamu dari " + f.name + "? Nama yang sudah ada akan dilewati.")) return;
       await kirimTamu(baru);
@@ -490,9 +507,9 @@ Asa & Amrizal
 
   // ---------- Ekspor ----------
   function barisEkspor() {
-    const judul = ["Nama", "NomorWA", "Versi", "Diundang ke", "Tamu milik", "Status Pernikahan", "Dikirim Pernikahan", "Oleh (Pernikahan)", "Link Pernikahan", "Status Ngunduh", "Dikirim Ngunduh", "Oleh (Ngunduh)", "Link Ngunduh"];
+    const judul = ["Nama", "NomorWA", "Versi", "Diundang ke", "Tamu milik", "Sesi Resepsi", "Status Pernikahan", "Dikirim Pernikahan", "Oleh (Pernikahan)", "Link Pernikahan", "Status Ngunduh", "Dikirim Ngunduh", "Oleh (Ngunduh)", "Link Ngunduh"];
     const isi = tamu.map((t) => { const d = diundang(t); const kol = (a) => d.includes(a) ? [t.kirim[a] ? "Sudah" : "Belum", waktu(t.kirim[a]), t.oleh[a], linkTamu(t, a)] : ["Tidak diundang", "", "", ""];
-      return [t.nama, t.wa, t.versi, NAMA_UNDANGAN[t.acara], t.pemilik, ...kol("pernikahan"), ...kol("ngunduh")]; });
+      return [t.nama, t.wa, t.versi, NAMA_UNDANGAN[t.acara], t.pemilik, d.includes("pernikahan") ? teksSesi(t) : "", ...kol("pernikahan"), ...kol("ngunduh")]; });
     return [judul, ...isi];
   }
   const namaBerkas = (ext) => "rekap-tamu-asa-amrizal-" + new Date().toISOString().slice(0, 10) + "." + ext;
@@ -504,7 +521,7 @@ Asa & Amrizal
   $("#bXlsx").onclick = async () => {
     try {
       const X = await muatXlsx(); const wb = X.utils.book_new();
-      const ws = X.utils.aoa_to_sheet(barisEkspor()); ws["!cols"] = [28, 15, 8, 14, 11, 10, 16, 12, 50, 10, 16, 12, 50].map((w) => ({ wch: w }));
+      const ws = X.utils.aoa_to_sheet(barisEkspor()); ws["!cols"] = [28, 15, 8, 14, 11, 24, 10, 16, 12, 50, 10, 16, 12, 50].map((w) => ({ wch: w }));
       X.utils.book_append_sheet(wb, ws, "Tamu");
       const rk = [["Tamu milik", "Jumlah tamu", "Pernikahan terkirim", "Pernikahan diundang", "Ngunduh terkirim", "Ngunduh diundang"]];
       [...AKUN, "Total"].forEach((a) => { const d = a === "Total" ? tamu : tamu.filter((t) => t.pemilik === a); let p = [0, 0], g = [0, 0];

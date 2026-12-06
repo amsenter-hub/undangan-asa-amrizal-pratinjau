@@ -103,13 +103,28 @@
     return "https://calendar.google.com/calendar/render?" + q.toString();
   };
   const aman = (u) => /^https:\/\//.test(u || "") ? u : "#";
-  $("#daftarAcara").innerHTML = (D.acara || []).map((a, i) => `
+  // Resepsi dua sesi: ?sesi=1 / ?sesi=2 dari link tamu memilih jam sesinya; tanpa itu kedua sesi ditampilkan
+  const sesiTamu = parseInt(new URLSearchParams(location.search).get("sesi"), 10);
+  const jamSaja = (iso, z) => esc(fmtTanggal(iso, z, { hour: "2-digit", minute: "2-digit" }));
+  const rentang = (m, s, z) => jamSaja(m, z) + (s ? " – " + jamSaja(s, z) : " – selesai") + " " + esc(z || "WIB");
+  const acaraTampil = (D.acara || []).map((a) => {
+    const ss = Array.isArray(a.sesi) ? a.sesi : null;
+    if (ss && ss[sesiTamu - 1]) { const p = ss[sesiTamu - 1]; return Object.assign({}, a, { mulai: p.mulai, selesai: p.selesai, sesi: null, labelSesi: p.nama }); }
+    return a;
+  });
+  const teksJam = (a) => {
+    if (a.jamPasti === false) return "Jam akan dikonfirmasi";
+    if (a.labelSesi) return esc(a.labelSesi) + " · " + rentang(a.mulai, a.selesai, a.zona);
+    if (Array.isArray(a.sesi)) return a.sesi.map((p) => esc(p.nama) + ": " + rentang(p.mulai, p.selesai, a.zona)).join("<br>");
+    return rentang(a.mulai, a.selesai, a.zona);
+  };
+  $("#daftarAcara").innerHTML = acaraTampil.map((a, i) => `
     <article class="kartu" data-anim>
       <span class="ikon ikon-kecil">${ikon(a.ikon || (i ? "resepsi" : "akad"))}</span>
       <h3>${esc(a.nama)}</h3>
       <p class="hari">${esc(fmtTanggal(a.mulai, a.zona, { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</p>
       ${window.IKON ? IKON.sprig(i ? "merah" : "kuning", "rk-kartu") : ""}
-      <p class="jam">${a.jamPasti === false ? "Jam akan dikonfirmasi" : esc(fmtTanggal(a.mulai, a.zona, { hour: "2-digit", minute: "2-digit" })) + (a.selesai ? " – " + esc(fmtTanggal(a.selesai, a.zona, { hour: "2-digit", minute: "2-digit" })) : " – selesai") + " " + esc(a.zona || "WIB")}</p>
+      <p class="jam">${teksJam(a)}</p>
       <p class="tempat"><span class="ikon-inline">${ikon("lokasi")}</span>${esc(a.tempat)}</p>
       <p class="alamat">${esc(a.alamat)}</p>
       <div class="aksi">
