@@ -90,19 +90,29 @@
       <p class="redup" style="margin:6px 0 0">Kolom impor: Nama, NomorWA, Versi (formal/teman), Acara (Pernikahan/Ngunduh/Keduanya), Pemilik (Amrizal/Asa). Hanya Nama yang wajib.</p>
     </div>
 
-    <details class="kartu" id="blokTambah">
-      <summary>+ Tambah tamu</summary>
-      <label for="fDaftar">Satu tamu per baris: Nama, NomorWA, Versi</label>
-      <textarea id="fDaftar" placeholder="Bapak Budi Santoso, 081234567890, formal&#10;Dimas &amp; Partner, , teman"></textarea>
-      <p class="redup">NomorWA dan Versi boleh kosong. Versi: <b>formal</b> (bawaan) atau <b>teman</b>. Nama yang sudah ada dilewati.</p>
+    <div class="kartu" id="blokTambah">
+      <h2>Tambah tamu</h2>
+      <label for="fNama">Nama tamu</label>
+      <input id="fNama" maxlength="60" placeholder="mis. Bapak Budi Santoso" autocomplete="off">
+      <div class="dua">
+        <div><label for="fWa">Nomor WA <span class="redup">(boleh kosong)</span></label><input id="fWa" inputmode="tel" placeholder="0812…" autocomplete="off"></div>
+        <div><label for="fVersi">Versi pesan</label><select id="fVersi"><option value="formal">Formal</option><option value="teman">Teman</option></select></div>
+      </div>
       <div class="dua">
         <div><label for="fAcaraTambah">Diundang ke</label>
           <select id="fAcaraTambah"><option value="keduanya">Kedua acara</option><option value="pernikahan">Pernikahan saja</option><option value="ngunduh">Ngunduh mantu saja</option></select></div>
         <div><label for="fPemilikTambah">Tamu milik</label>
           <select id="fPemilikTambah"><option>Amrizal</option><option>Asa</option></select></div>
       </div>
-      <div class="baris" style="margin-top:12px"><button id="bTambah">Tambahkan</button></div>
-    </details>
+      <div class="baris" style="margin-top:12px"><button id="bTambah1">Tambah tamu</button></div>
+      <details style="margin-top:14px">
+        <summary>Tempel banyak nama sekaligus</summary>
+        <label for="fDaftar">Satu tamu per baris: Nama, NomorWA, Versi</label>
+        <textarea id="fDaftar" placeholder="Bapak Budi Santoso, 081234567890, formal&#10;Dimas &amp; Partner, , teman"></textarea>
+        <p class="redup">NomorWA dan Versi boleh kosong. Pilihan "Diundang ke" dan "Tamu milik" di atas berlaku untuk semua baris. Nama yang sudah ada dilewati.</p>
+        <div class="baris" style="margin-top:8px"><button id="bTambah" class="garis">Tambahkan semua</button></div>
+      </details>
+    </div>
 
     <div class="kartu" style="padding:10px 14px">
       <div class="lbl">Tamu milik</div>
@@ -382,6 +392,20 @@ Asa & Amrizal
     for (let i = 0; i < baru.length; i += 500) { const j = await api("tamu-tambah", { tamu: baru.slice(i, i + 500) }); tambah += j.tambah || 0; lewati += j.lewati || 0; }
     gambar(); kabar(tambah + " tamu ditambahkan" + (lewati ? ", " + lewati + " dilewati (nama sudah ada)" : ""));
   }
+
+  // Tambah satu tamu lewat form
+  $("#bTambah1").addEventListener("click", async () => {
+    const nama = $("#fNama").value.trim();
+    if (!nama) { kabar("Isi nama tamu dulu.", true); $("#fNama").focus(); return; }
+    if (tamu.some((t) => t.nama.toLowerCase() === nama.toLowerCase())) { kabar(nama + " sudah ada di daftar.", true); return; }
+    $("#bTambah1").disabled = true;
+    try {
+      await kirimTamu([{ nama, wa: $("#fWa").value, versi: $("#fVersi").value, acara: $("#fAcaraTambah").value, pemilik: $("#fPemilikTambah").value }]);
+      $("#fNama").value = ""; $("#fWa").value = ""; $("#fVersi").value = "formal"; $("#fNama").focus();
+    } catch (e) { kabar(e.message, true); }
+    $("#bTambah1").disabled = false;
+  });
+  ["#fNama", "#fWa"].forEach((s) => $(s).addEventListener("keydown", (e) => { if (e.key === "Enter") $("#bTambah1").click(); }));
 
   $("#bTambah").addEventListener("click", async () => {
     const ac = $("#fAcaraTambah").value, pm = $("#fPemilikTambah").value;
