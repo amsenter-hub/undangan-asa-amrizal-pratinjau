@@ -61,6 +61,13 @@
   button.mini,.tb.mini{min-height:28px;padding:2px 9px;font-size:12px}
   .kol-aksi{white-space:nowrap}
   .kol-aksi .aksi{flex-wrap:nowrap}
+  .tab-utama{margin:0 0 12px}
+  .tab-utama button{min-height:40px;font-size:14px;padding:6px 16px}
+  .kol-ucapan{min-width:220px;max-width:420px;white-space:pre-wrap;word-break:break-word}
+  .kol-ucapan.kosong{color:#B0A48C}
+  .kol-tampil{white-space:nowrap}
+  table.daftar tr.redup-baris td{opacity:.6}
+  table.daftar tr.redup-baris td.kol-tampil{opacity:1}
   .ev{margin-top:10px;padding:10px;border:1px solid var(--garis);border-radius:12px;background:var(--gading)}
   .ev.ok{background:var(--okbg);border-color:#BFD6B0}
   .ev .judul{font-weight:700;font-size:14px;color:var(--hutan)}
@@ -99,6 +106,12 @@
       <span class="redup">Masuk sebagai <b id="tAkun"></b></span>
       <button class="garis kecil" id="bKeluar">Keluar</button>
     </div>
+    <div class="pilih tab-utama" id="tabUtama" role="tablist">
+      <button data-p="tamu" aria-pressed="true">Daftar tamu</button>
+      <button data-p="rsvp" aria-pressed="false">RSVP &amp; ucapan</button>
+    </div>
+
+    <div id="panelTamu">
 
     <div class="kartu">
       <h2>Rekap</h2>
@@ -151,6 +164,30 @@
     <p class="redup" id="jumlahTampil" style="margin:0 0 8px"></p>
     <div id="daftar"></div>
     <p class="redup" id="kosong" hidden>Tidak ada tamu yang cocok.</p>
+    </div>
+
+    <div id="panelRsvp" hidden>
+      <div class="kartu">
+        <h2>RSVP &amp; ucapan</h2>
+        <div style="overflow-x:auto"><table class="rekap" id="rekapRsvp"></table></div>
+        <div class="baris" style="margin-top:12px">
+          <a class="tb garis kecil" id="linkSheet" target="_blank" rel="noopener" hidden>Buka Google Sheet</a>
+          <button class="garis kecil" id="bMuatRsvp">Muat ulang</button>
+        </div>
+        <p class="redup" style="margin:8px 0 0">Data ini langsung dari tab RSVP di Google Sheet. Ucapan yang disembunyikan tidak tampil di undangan, tetapi data RSVP-nya tetap tersimpan.</p>
+      </div>
+      <div class="kartu" style="padding:10px 14px">
+        <div class="lbl">Acara</div>
+        <div class="pilih" id="pAcaraRsvp"><button data-v="semua" aria-pressed="true">Semua</button><button data-v="Pernikahan" aria-pressed="false">Pernikahan</button><button data-v="Ngunduh mantu" aria-pressed="false">Ngunduh Mantu</button></div>
+        <div class="baris" style="margin-top:6px">
+          <select id="fTampilRsvp" style="flex:1;min-width:140px"><option value="semua">Semua ucapan</option><option value="tampil">Tampil di undangan</option><option value="sembunyi">Disembunyikan</option></select>
+          <input id="fCariRsvp" placeholder="Cari nama atau ucapan…" style="flex:2;min-width:150px">
+        </div>
+      </div>
+      <p class="redup" id="jumlahRsvp" style="margin:0 0 8px"></p>
+      <div id="daftarRsvp"></div>
+      <p class="redup" id="kosongRsvp" hidden>Belum ada RSVP yang cocok.</p>
+    </div>
   </section>
 </div>
 
@@ -166,6 +203,17 @@
   <select id="uAcara"><option value="keduanya">Kedua acara</option><option value="pernikahan">Pernikahan saja</option><option value="ngunduh">Ngunduh mantu saja</option></select>
   <div id="blokSesiUbah"><label for="uSesi">Sesi resepsi</label><select id="uSesi"><option value="1">Sesi 1 · 12.00 – 13.00 WIB</option><option value="2">Sesi 2 · 13.00 – 14.00 WIB</option></select></div>
   <div class="baris" style="margin-top:14px;justify-content:flex-end"><button class="garis" id="uBatal" type="button">Batal</button><button id="uSimpan" type="button">Simpan</button></div>
+</dialog>
+<dialog id="dlgRsvp">
+  <h2>Ubah RSVP &amp; ucapan</h2>
+  <label for="rNama">Nama</label><input id="rNama" maxlength="60">
+  <div class="dua">
+    <div><label for="rHadir">Kehadiran</label><select id="rHadir"><option>Hadir</option><option>Tidak hadir</option></select></div>
+    <div><label for="rJumlah">Jumlah orang</label><input id="rJumlah" type="number" min="0" max="10" inputmode="numeric"></div>
+  </div>
+  <label for="rUcapan">Ucapan</label><textarea id="rUcapan" maxlength="500" style="min-height:90px"></textarea>
+  <label class="baris" style="font-weight:400;margin-top:10px"><input id="rTampil" type="checkbox" style="width:auto"> Tampilkan ucapan di undangan</label>
+  <div class="baris" style="margin-top:14px;justify-content:flex-end"><button class="garis" id="rBatal" type="button">Batal</button><button id="rSimpan" type="button">Simpan</button></div>
 </dialog>
 <div class="toast" id="toast" hidden></div>
 
@@ -287,7 +335,8 @@ Asa & Amrizal
     salah: "PIN salah.", akun: "Akun tidak dikenal.",
     terkunci: "Terlalu banyak percobaan salah. Coba lagi 10 menit lagi.",
     "belum-diatur": "PIN akun ini belum dipasang di Apps Script.",
-    "aksi-tidak-dikenal": "Apps Script belum diperbarui. Tempel Code.gs terbaru lalu deploy ulang."
+    "aksi-tidak-dikenal": "Apps Script belum diperbarui. Tempel Code.gs terbaru lalu deploy ulang.",
+    "baris-berubah": "Data RSVP baru saja berubah (mungkin diubah dari HP lain). Daftar sudah dimuat ulang, silakan ulangi."
   };
 
   async function api(aksi, data = {}) {
@@ -542,6 +591,99 @@ Asa & Amrizal
   $("#fStatus").addEventListener("change", gambar);
   $("#fCari").addEventListener("input", gambar);
 
+  // ---------- Tab: Daftar tamu / RSVP & ucapan ----------
+  let rsvp = [], rsvpDimuat = false;
+  const filterRsvp = { acara: "semua" };
+  document.querySelectorAll("#tabUtama button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#tabUtama button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    $("#panelTamu").hidden = b.dataset.p !== "tamu";
+    $("#panelRsvp").hidden = b.dataset.p !== "rsvp";
+    if (b.dataset.p === "rsvp" && !rsvpDimuat) muatRsvp();
+  }));
+
+  async function muatRsvp() {
+    $("#jumlahRsvp").textContent = "Memuat…";
+    try { const j = await api("rsvp-baca"); terimaRsvp(j); rsvpDimuat = true; }
+    catch (e) { $("#jumlahRsvp").textContent = ""; kabar(e.message, true); }
+  }
+  function terimaRsvp(j) {
+    rsvp = j.rsvp || [];
+    if (j.url) { $("#linkSheet").href = j.url; $("#linkSheet").hidden = false; }
+    gambarRsvp();
+  }
+  async function aksiRsvp(aksi, r, data, pesanOk) {
+    try { const j = await api(aksi, Object.assign({ baris: r.baris, waktu: r.waktu }, data || {})); terimaRsvp(j); kabar(pesanOk); }
+    catch (e) { kabar(e.message, true); if (/berubah/.test(e.message)) muatRsvp(); }
+  }
+
+  function gambarRsvp() {
+    // Rekap per acara
+    const tb = $("#rekapRsvp"); tb.textContent = "";
+    const kepala = el("tr"); ["Acara", "Konfirmasi", "Hadir", "Orang hadir", "Tidak hadir", "Ucapan tampil"].forEach((h) => kepala.append(el("th", "", h))); tb.append(kepala);
+    const baris = (judul, d, cls) => { const tr = el("tr", cls || "");
+      const hadir = d.filter((r) => r.hadir === "Hadir");
+      [judul, d.length, hadir.length, hadir.reduce((n, r) => n + (r.jumlah || 0), 0), d.length - hadir.length, d.filter((r) => r.tampil && r.ucapan).length + " / " + d.filter((r) => r.ucapan).length]
+        .forEach((v, i) => tr.append(el("td", "", String(v))));
+      tb.append(tr); };
+    baris("Pernikahan", rsvp.filter((r) => !/ngunduh/i.test(r.acara)));
+    baris("Ngunduh Mantu", rsvp.filter((r) => /ngunduh/i.test(r.acara)));
+    baris("Total", rsvp, "total");
+    // Daftar
+    const st = $("#fTampilRsvp").value, cari = $("#fCariRsvp").value.trim().toLowerCase();
+    const tampil = rsvp.slice().reverse().filter((r) => {
+      if (filterRsvp.acara !== "semua" && (/ngunduh/i.test(r.acara) ? "Ngunduh mantu" : "Pernikahan") !== filterRsvp.acara) return false;
+      if (st === "tampil" && !r.tampil) return false;
+      if (st === "sembunyi" && r.tampil) return false;
+      return !cari || (r.nama + " " + r.ucapan).toLowerCase().includes(cari);
+    });
+    const box = $("#daftarRsvp"); box.textContent = "";
+    if (tampil.length) {
+      const t = el("table", "daftar"), hd = el("tr"), th = el("thead"), bd = el("tbody");
+      ["Nama", "Kehadiran", "Ucapan", "Di undangan", ""].forEach((h) => hd.append(el("th", "", h))); th.append(hd); t.append(th);
+      tampil.forEach((r) => {
+        const tr = el("tr", r.tampil ? "" : "redup-baris");
+        const tdN = el("td", "kol-nama"); tdN.append(el("div", "nm", r.nama), el("div", "redup", waktu(r.waktu)));
+        const tg = el("div", "tags"); tg.append(el("span", "tag", /ngunduh/i.test(r.acara) ? "Ngunduh" : "Pernikahan")); tdN.append(tg);
+        const tdH = el("td", "kol-wa", r.hadir === "Hadir" ? "Hadir · " + (r.jumlah || 0) + " orang" : (r.hadir || "—"));
+        const tdU = el("td", "kol-ucapan", r.ucapan || "—"); if (!r.ucapan) tdU.classList.add("kosong");
+        const tdT = el("td", "kol-tampil"); const bT = el("button", "mini " + (r.tampil ? "" : "garis"), r.tampil ? "Tampil" : "Disembunyikan");
+        bT.title = r.tampil ? "Sembunyikan dari undangan" : "Tampilkan lagi di undangan";
+        bT.onclick = () => aksiRsvp("rsvp-ubah", r, { nama: r.nama, hadir: r.hadir, jumlah: r.jumlah, ucapan: r.ucapan, tampil: !r.tampil }, r.tampil ? "Ucapan disembunyikan" : "Ucapan ditampilkan lagi");
+        tdT.append(bT);
+        const tdA = el("td", "kol-aksi"), a = el("div", "aksi");
+        const bU = el("button", "garis mini", "Ubah"); bU.onclick = () => bukaRsvp(r);
+        const bH = el("button", "garis mini", "Hapus"); bH.onclick = () => { if (confirm("Hapus RSVP dan ucapan dari " + r.nama + "? Baris ini juga terhapus dari Google Sheet.")) aksiRsvp("rsvp-hapus", r, null, "Dihapus"); };
+        a.append(bU, bH); tdA.append(a);
+        tr.append(tdN, tdH, tdU, tdT, tdA); bd.append(tr);
+      });
+      t.append(bd); const w = el("div", "wadah-tabel"); w.append(t); box.append(w);
+    }
+    $("#kosongRsvp").hidden = tampil.length > 0;
+    $("#jumlahRsvp").textContent = tampil.length + " RSVP ditampilkan (terbaru di atas)";
+  }
+
+  let rsvpDiubah = null;
+  function bukaRsvp(r) {
+    rsvpDiubah = r;
+    $("#rNama").value = r.nama; $("#rHadir").value = r.hadir === "Tidak hadir" ? "Tidak hadir" : "Hadir"; $("#rJumlah").value = r.jumlah || 0; $("#rUcapan").value = r.ucapan; $("#rTampil").checked = r.tampil;
+    $("#dlgRsvp").showModal();
+  }
+  $("#rBatal").onclick = () => $("#dlgRsvp").close();
+  $("#rSimpan").onclick = async () => {
+    const r = rsvpDiubah; if (!r) return;
+    const nama = $("#rNama").value.trim(); if (!nama) { kabar("Nama wajib diisi.", true); return; }
+    $("#dlgRsvp").close();
+    await aksiRsvp("rsvp-ubah", r, { nama, hadir: $("#rHadir").value, jumlah: $("#rJumlah").value, ucapan: $("#rUcapan").value.trim(), tampil: $("#rTampil").checked }, "Tersimpan");
+  };
+  document.querySelectorAll("#pAcaraRsvp button").forEach((b) => b.addEventListener("click", () => {
+    filterRsvp.acara = b.dataset.v;
+    document.querySelectorAll("#pAcaraRsvp button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    gambarRsvp();
+  }));
+  $("#fTampilRsvp").addEventListener("change", gambarRsvp);
+  $("#fCariRsvp").addEventListener("input", gambarRsvp);
+  $("#bMuatRsvp").addEventListener("click", muatRsvp);
+
   // ---------- Masuk ----------
   async function masuk() {
     const g = $("#galatMasuk"); g.hidden = true;
@@ -560,7 +702,7 @@ Asa & Amrizal
   }
   $("#bMasuk").addEventListener("click", masuk);
   $("#fPin").addEventListener("keydown", (e) => { if (e.key === "Enter") masuk(); });
-  $("#bKeluar").addEventListener("click", () => { lupakan("pin"); PIN = ""; tamu = []; $("#app").hidden = true; $("#masuk").hidden = false; $("#fPin").value = ""; });
+  $("#bKeluar").addEventListener("click", () => { lupakan("pin"); PIN = ""; tamu = []; rsvp = []; rsvpDimuat = false; document.querySelector('#tabUtama button[data-p="tamu"]').click(); $("#app").hidden = true; $("#masuk").hidden = false; $("#fPin").value = ""; });
 
   if (baca("akun")) $("#fAkun").value = baca("akun");
   $("#fPin").value = baca("pin");

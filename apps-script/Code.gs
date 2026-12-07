@@ -5,7 +5,7 @@
  * Salin URL yang berakhiran /exec ke data.js (RSVP_ENDPOINT).
  */
 const NAMA_SHEET = 'RSVP';
-const KOLOM = ['Waktu', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan', 'Acara'];
+const KOLOM = ['Waktu', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan', 'Acara', 'Tampil'];
 // ID Google Sheet tujuan (bagian di antara /d/ dan /edit pada URL sheet).
 // Kosongkan bila skrip dibuat dari menu Ekstensi > Apps Script di dalam sheet itu sendiri.
 const ID_SHEET = '13d6ZoyiSvlISEHmECqP1HcsqtbnMYx2YnsE3CWdN0K0';
@@ -19,6 +19,7 @@ function sheet_() {
     sh.setFrozenRows(1);
   }
   if (sh.getRange(1, 6).getValue() === '') sh.getRange(1, 6).setValue('Acara'); // kolom Acara untuk sheet lama
+  if (sh.getRange(1, 7).getValue() === '') sh.getRange(1, 7).setValue('Tampil'); // isi "tidak" untuk menyembunyikan ucapan
   return sh;
 }
 
@@ -53,14 +54,51 @@ function doPost(e) {
   }
 }
 
+// Kolom Tampil berisi "tidak" (atau no/false/0/sembunyi) = ucapan tidak ditampilkan di undangan
+function tampil_(v) { return !/^(tidak|no|false|0|sembunyi)/i.test(String(v == null ? '' : v).trim()); }
+
 function doGet(e) {
-  const sh = sheet_();
-  const n = sh.getLastRow();
-  if (n < 2) return json_({ ok: true, data: [] });
-  const awal = Math.max(2, n - 199);
-  const rows = sh.getRange(awal, 1, n - awal + 1, 5).getValues().reverse();
-  const data = rows.map(r => ({ waktu: r[0], nama: String(r[1]).replace(/^'/, ''), hadir: r[2], ucapan: String(r[4]).replace(/^'/, '') }));
+  const rows = rsvpBaris_(sheet_()).filter(r => r.tampil).reverse().slice(0, 200);
+  const data = rows.map(r => ({ waktu: r.waktu, nama: r.nama, hadir: r.hadir, ucapan: r.ucapan }));
   return json_({ ok: true, data: data });
+}
+
+// Semua baris RSVP beserta nomor barisnya (untuk diubah dari halaman admin)
+function rsvpBaris_(sh) {
+  const n = sh.getLastRow();
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, 7).getValues().map((r, i) => ({
+    baris: i + 2,
+    waktu: r[0] instanceof Date ? r[0].toISOString() : String(r[0] || ''),
+    nama: String(r[1]).replace(/^'/, ''),
+    hadir: String(r[2] || ''),
+    jumlah: Number(r[3]) || 0,
+    ucapan: String(r[4]).replace(/^'/, ''),
+    acara: String(r[5] || 'Pernikahan'),
+    tampil: tampil_(r[6])
+  }));
+}
+
+// Pastikan baris yang diubah masih baris yang sama (cocokkan waktu kirimnya)
+function cocokBaris_(sh, baris, waktu) {
+  const b = parseInt(baris, 10);
+  if (!(b >= 2) || b > sh.getLastRow()) return false;
+  const v = sh.getRange(b, 1).getValue();
+  return (v instanceof Date ? v.toISOString() : String(v || '')) === String(waktu || '');
+}
+
+function adminRsvp_(d, saya) {
+  const sh = sheet_();
+  if (d.aksi === 'rsvp-ubah' || d.aksi === 'rsvp-hapus') {
+    if (!cocokBaris_(sh, d.baris, d.waktu)) return json_({ ok: false, pesan: 'baris-berubah' });
+    if (d.aksi === 'rsvp-hapus') sh.deleteRow(parseInt(d.baris, 10));
+    else sh.getRange(parseInt(d.baris, 10), 2, 1, 4).setValues([[bersih_(d.nama, 60), d.hadir === 'Tidak hadir' ? 'Tidak hadir' : 'Hadir',
+      Math.max(0, Math.min(10, parseInt(d.jumlah, 10) || 0)), bersih_(d.ucapan, 500)]]),
+      sh.getRange(parseInt(d.baris, 10), 7).setValue(d.tampil === false ? 'tidak' : '');
+  } else if (d.aksi !== 'rsvp-baca') {
+    return json_({ ok: false, pesan: 'aksi-tidak-dikenal' });
+  }
+  return json_({ ok: true, akun: saya, rsvp: rsvpBaris_(sh), url: sh.getParent().getUrl() + '#gid=' + sh.getSheetId() });
 }
 
 /* ======================================================================
@@ -137,6 +175,7 @@ function admin_(d) {
   const masuk = cekPin_(d.akun, d.pin);
   if (masuk.galat) return json_({ ok: false, pesan: masuk.galat });
   const saya = masuk.nama;
+  if (String(d.aksi).indexOf('rsvp-') === 0) return adminRsvp_(d, saya);
   const sh = sheetTamu_();
   let info = {};
   if (d.aksi === 'tamu-tambah') {
